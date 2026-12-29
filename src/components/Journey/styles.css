@@ -1,0 +1,257 @@
+.journey {
+  padding-block: clamp(44px, 7vh, 90px);
+}
+.jh {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.road {
+  position: relative;
+  aspect-ratio: 2600/1000;
+  margin: -92px -2% 0;
+}
+.road > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.spot {
+  position: absolute;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 20px;
+  z-index: 1;
+}
+.spot:hover {
+  background: #ffffff40;
+}
+.van {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7.4%;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+.van img {
+  display: block;
+  width: 100%;
+  transform: translate(-50%, -95%);
+}
+.van.walk img {
+  animation: walk 0.42s ease-in-out infinite alternate;
+}
+@keyframes walk {
+  from {
+    transform: translate(-50%, -95%) rotate(-4deg);
+  }
+  to {
+    transform: translate(-50%, -101%) rotate(4deg);
+  }
+}
+.journey ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jobs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr 1.35fr;
+  gap: 16px;
+  margin-top: -14px;
+  position: relative;
+  z-index: 3;
+  align-items: stretch;
+}
+.job {
+  --c: var(--yellow);
+  background: #fffdf8;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px #6b4a1c24;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.3s;
+  cursor: pointer;
+  border-top: 12px solid var(--c);
+}
+.job.on {
+  transform: translateY(-14px);
+  box-shadow: 0 34px 54px #6b4a1c3d;
+}
+.job .pic2,
+.job .seg {
+  display: none;
+}
+.job time {
+  font-weight: 800;
+  font-size: 15px;
+}
+.job h3 {
+  font: 400 24px/1.05 var(--disp);
+  margin: 6px 0 4px;
+}
+.job h3 button {
+  all: unset;
+  cursor: pointer;
+}
+.job h3 button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.job .r {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.job .l {
+  font-size: 15px;
+  color: var(--soft);
+}
+.journey .job ul {
+  margin: 12px 0 16px;
+  display: grid;
+  gap: 7px;
+}
+.job li {
+  font-size: 15.5px;
+  line-height: 1.42;
+  padding-left: 24px;
+  position: relative;
+}
+.job li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px #1e1c2820;
+}
+.win {
+  margin-top: auto;
+  background: color-mix(in oklab, var(--c), #fff 62%);
+  border-radius: 18px;
+  padding: 11px 15px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.win b {
+  font: 400 27px/1 var(--disp);
+  display: block;
+}
+.job.now {
+  --c: var(--yellow);
+  background: radial-gradient(120% 130% at 12% 0, #4768ff, var(--cobalt) 55%);
+  color: #fff;
+  border-top-color: var(--yellow);
+  padding: 26px 28px 28px;
+}
+.job.now h3 {
+  font-size: 36px;
+}
+.job.now .l {
+  color: #dfe5ff;
+}
+.job.now .r {
+  font-size: 19px;
+}
+.job.now li {
+  font-size: 17px;
+}
+.job.now h3 button:focus-visible {
+  outline-color: var(--yellow);
+}
+.job.now .win {
+  background: var(--yellow);
+}
+.here {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 3px 13px;
+  margin-left: 9px;
+  font-weight: 800;
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .jobs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .road {
+    display: none;
+  }
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 22px;
+  }
+  .job,
+  .job.on {
+    transform: none;
+    cursor: default;
+  }
+  .job .pic2 {
+    display: block;
+    width: 78%;
+    margin: -6px auto 14px;
+  }
+  .job.now .pic2 {
+    width: 92%;
+  }
+  .job .seg {
+    display: block;
+    position: relative;
+    height: 112px;
+    margin: 0 0 0;
+  }
+  .job {
+    margin-bottom: 112px;
+  }
+  .job.now {
+    margin-bottom: 0;
+  }
+  .job .seg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0px);
+  }
+  .job {
+    position: relative;
+  }
+  .seg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .seg img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58px;
+    margin: -62px 0 0 -29px;
+  }
+}
+.win {
+  max-width: none;
+}
+@media (max-width: 900px) {
+  .job .pic2,
+  .job.now .pic2 {
+    max-width: 300px;
+  }
+}

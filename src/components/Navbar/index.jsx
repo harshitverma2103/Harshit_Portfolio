@@ -1,50 +1,46 @@
-import React, { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { Link } from "react-scroll";
+import { useState } from "react";
+import { navLinks, profile } from "../../data/profile";
+import { useCoverage } from "../../hooks/useCoverage";
 import "./styles.css";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const toggleMenu = () => setIsOpen((prev) => !prev);
-
-  const links = [
-    { to: "about-us-container", label: "About Me", offset: -220 },
-    { to: "skills_section", label: "Skills", offset: -160 },
-    { to: "project-container", label: "Projects", offset: -160 },
-    { to: "contact_section", label: "Contact Me", offset: -160 },
-  ];
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { percent, active } = useCoverage();
 
   return (
-    <nav className="navbar">
-      <div className="navbar-logo">
-        <span className="code-symbol">&lt; Harshit /&gt;</span>
-      </div>
-
-      <div className="navbar-menu-icon" onClick={toggleMenu}>
-        {isOpen ? <FaTimes /> : <FaBars />}
-      </div>
-
-      <div className={`navbar-menu ${isOpen ? "active" : ""}`}>
-        <ul>
-          {links.map(({ to, label, offset }) => (
-            <li key={to}>
-              <Link
-                className="link"
-                to={to}
-                smooth={true}
-                offset={offset}
-                duration={1000}
-                onClick={toggleMenu}
+    <nav className="nav" aria-label="Main">
+      <div>
+        <a className="logo" href="#home">
+          {profile.name}
+        </a>
+        <ul id="nav-links" className={open ? "open" : undefined}>
+          {navLinks.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className={active === id ? "on" : undefined}
+                aria-current={active === id ? "true" : undefined}
+                onClick={() => setOpen(false)}
               >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
+        <span className="cov" title="Share of sections you have visited">
+          <i style={{ "--p": percent }} />
+          <span>{percent}% covered</span>
+        </span>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-expanded={open}
+          aria-controls="nav-links"
+          onClick={() => setOpen(!open)}
+        >
+          Menu
+        </button>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

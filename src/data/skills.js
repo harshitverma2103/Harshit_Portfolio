@@ -1,0 +1,135 @@
+// The keyboard in the toolbox and the table in the database lab both read this list.
+export const areaColors = {
+  Automation: { background: "#3D60F5", color: "#fff" },
+  Languages: { background: "#FFFAF0" },
+  API: { background: "#FF7B2E" },
+  Data: { background: "#B49BFF" },
+  Craft: { background: "#FFC93C" },
+  Workflow: { background: "#FFB08A" },
+};
+
+export const skills = [
+  {
+    name: "Selenium WebDriver",
+    key: "Se",
+    area: "Automation",
+    about: "Browser automation written in Java, for UI and regression suites.",
+  },
+  {
+    name: "Playwright",
+    key: "Pw",
+    area: "Automation",
+    about: "Browser automation in JavaScript, with waiting built in.",
+  },
+  {
+    name: "TestNG",
+    key: "Ng",
+    area: "Automation",
+    about: "Organises, groups and runs the Java tests.",
+  },
+  {
+    name: "Maven",
+    key: "Mv",
+    area: "Automation",
+    about: "Builds the Java test projects and manages dependencies.",
+  },
+  {
+    name: "Page Object Model",
+    key: "POM",
+    area: "Automation",
+    about: "Keeps page details out of the tests, so one UI change means one fix.",
+  },
+  {
+    name: "JavaScript",
+    key: "JS",
+    area: "Languages",
+    about: "The language behind the Playwright tests.",
+  },
+  { name: "Java", key: "Ja", area: "Languages", about: "The language behind the Selenium suites." },
+  {
+    name: "Postman",
+    key: "Po",
+    area: "API",
+    about: "Checking response codes, payloads and data consistency.",
+  },
+  {
+    name: "Playwright API",
+    key: "Pa",
+    area: "API",
+    about: "API checks automated next to the UI tests.",
+  },
+  {
+    name: "SQL",
+    key: "SQL",
+    area: "Data",
+    about: "Checking that what the UI shows is what was stored.",
+  },
+  {
+    name: "MongoDB",
+    key: "Mo",
+    area: "Data",
+    about: "Querying application data and checking the business rules hold.",
+  },
+  {
+    name: "Manual testing",
+    key: "Mt",
+    area: "Craft",
+    about: "Curiosity with a plan. Finds what scripts never look for.",
+  },
+  {
+    name: "Exploratory testing",
+    key: "Ex",
+    area: "Craft",
+    about: "No script, on purpose. How I test AI-driven features.",
+  },
+  {
+    name: "Functional testing",
+    key: "Ft",
+    area: "Craft",
+    about: "Does it do what the requirement says?",
+  },
+  {
+    name: "Regression testing",
+    key: "Rt",
+    area: "Craft",
+    about: "Does it still do it after the change?",
+  },
+  { name: "Smoke testing", key: "Sm", area: "Craft", about: "Is this build worth testing at all?" },
+  {
+    name: "Integration testing",
+    key: "In",
+    area: "Craft",
+    about: "Do the parts still agree once they are connected?",
+  },
+  {
+    name: "End-to-end testing",
+    key: "E2E",
+    area: "Craft",
+    about: "The whole journey, the way a user takes it.",
+  },
+  { name: "Git and GitHub", key: "Git", area: "Workflow", about: "Version control for test code." },
+  {
+    name: "GitHub Actions",
+    key: "GA",
+    area: "Workflow",
+    about: "Runs the tests on a schedule, and shows me what broke.",
+  },
+  {
+    name: "JIRA",
+    key: "Ji",
+    area: "Workflow",
+    about: "Reporting defects and following them to closed.",
+  },
+  {
+    name: "TestRail",
+    key: "Tr",
+    area: "Workflow",
+    about: "Test cases and runs, organised in one place.",
+  },
+  {
+    name: "Agile and Scrum",
+    key: "Ag",
+    area: "Workflow",
+    about: "Planning, estimating and testing inside the sprint.",
+  },
+];

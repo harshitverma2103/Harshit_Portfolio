@@ -1,0 +1,42 @@
+.fab img {
+  display: none;
+  width: 44px;
+  max-width: none;
+}
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 19;
+}
+.report {
+  width: min(520px, calc(100vw - 32px));
+  padding: 30px;
+  border: 0;
+  border-radius: 36px;
+  background: #fffdf8;
+  color: var(--ink);
+}
+.report::backdrop {
+  background: #1e1c28b8;
+}
+.report h3 {
+  font: 400 34px var(--disp);
+  margin-bottom: 6px;
+}
+@media (max-width: 560px) {
+  .fab {
+    width: 60px;
+    min-height: 60px;
+    padding: 0 0 5px;
+  }
+  .fab span {
+    display: none;
+  }
+  .fab img {
+    display: block;
+  }
+}
+.report p {
+  margin-bottom: 16px;
+}
