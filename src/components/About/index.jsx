@@ -1,33 +1,44 @@
-import React from "react";
+import bugArt from "../../assets/art/bug-null.webp";
+import netArt from "../../assets/art/net.webp";
 import "./styles.css";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useEffect } from "react";
 
-const AboutUs = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (inView) {
-      controls.start({ opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } });
-    }
-  }, [inView, controls]);
-
+export default function About() {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={controls}
-      className="about-us-container"
-    >
-      <p>
-      👋 Hi there! I'm Harshit Verma, a Software QA Engineer passionate about delivering high-quality web experiences. ✅ I specialize in manual and automation testing using tools like Selenium, ensuring robust and reliable applications. 🧪 With a background in Frontend Development (JavaScript, React, HTML, CSS), I understand both user experience and technical quality. 🌐
-  📚 I hold a Bachelor's degree in Mathematics, which has sharpened my analytical and problem-solving skills. I enjoy exploring UI/UX concepts and keeping up with the latest tech trends. 🎨 Always open to learning and collaboration—let’s connect! 🤝
-      </p>
-    </motion.div>
+    <section className="band about" id="about" data-section="about">
+      <div className="in">
+        <h2 className="sr-only">About me</h2>
+        <p className="say">
+          I&apos;m a QA engineer. For <mark>2.5+ years</mark> I&apos;ve been finding the{" "}
+          <img src={bugArt} alt="bugs" width="700" height="600" /> your users never should,{" "}
+          <mark className="w">by hand</mark> and <mark className="w">by automation</mark>, across
+          the UI, the API and the database.
+        </p>
+        <div className="facts">
+          <div>
+            <h3>Why testing</h3>
+            <p>
+              A bug rarely stays in one place. I like following it from the button someone clicked
+              down to the record that was never saved. Lately that includes AI-driven features,
+              where the right answer isn&apos;t always the same one twice.
+            </p>
+          </div>
+          <div>
+            <h3>Where it started</h3>
+            <p>
+              A B.Sc. in Mathematics from Dr. Bhimrao Ambedkar University, Agra (2020 to 2023), with
+              Core Java training at Trisect Institute along the way. Maths taught me to distrust any
+              claim without a proof, which is most of the job.
+            </p>
+          </div>
+          <img
+            src={netArt}
+            alt="Repro holding a bug net"
+            width="1200"
+            height="1200"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default AboutUs;
+}

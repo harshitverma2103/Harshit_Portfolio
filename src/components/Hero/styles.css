@@ -1,94 +1,195 @@
 .hero {
-    position: relative;
-    height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5%;
-    color: var(--light-grey-color);
-    overflow: hidden;
+  position: relative;
+  margin-top: -80px;
+  padding: 96px max(4vw, 16px) 0;
+  overflow: hidden;
+  min-height: min(100svh, 1000px);
+  display: flex;
+  flex-direction: column;
 }
-
-.hero-text {
-    max-width: 50%;
-    position: relative;
-    z-index: 1;
-    animation: fadeIn 1s ease-out;
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -20%;
+  right: -20%;
+  bottom: -32%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--lav);
 }
-
 .hero h1 {
-    font-size: 3rem;
-    margin: 0;
+  font-size: clamp(54px, 12.1vw, 200px);
+  line-height: 0.95;
+  text-align: center;
+  color: var(--cobalt);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
 }
-
-.hero p {
-    font-size: 1.5rem;
-    margin: 20px 0;
+.stage {
+  position: relative;
+  width: min(1120px, 76vw);
+  aspect-ratio: 2000/1110;
+  margin: -3.4vw auto 0;
+  z-index: 2;
+  cursor: pointer;
 }
-
-.hero-image {
+.stage > img,
+.stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage.on > img {
+  visibility: hidden;
+}
+.side {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(28px, 5vh, 56px);
+  left: max(4vw, 16px);
+  max-width: 300px;
+}
+.side.r {
+  left: auto;
+  right: max(4vw, 16px);
+  max-width: 225px;
+  text-align: right;
+  bottom: 118px;
+}
+.side.r .role span {
+  display: none;
+}
+.sub {
+  font:
+    800 clamp(23px, 2vw, 29px) / 1.15 Figtree,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  background: #fffdf8;
+  border-radius: 99px;
+  padding: 8px 16px;
+  margin-bottom: 14px;
+}
+.avail i {
+  width: 11px;
+  height: 11px;
+  border-radius: 9px;
+  background: #12a067;
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(0.6);
+  }
+}
+.role {
+  font-weight: 700;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+  }
+  .stage {
+    width: min(118vw, 820px);
+    margin: 10px 0 0 50%;
+    transform: translateX(-50%);
+  }
+  .side,
+  .side.r {
     position: relative;
-    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    text-align: center;
+  }
+  .side {
+    order: 1;
+    padding-top: 16px;
+  }
+  .side.r {
+    order: 2;
+    padding: 12px 0 0;
+  }
+  .stage {
+    order: 3;
+  }
+  .side .cta {
+    justify-content: center;
+  }
+  .hero h1 {
+    white-space: normal;
+    font-size: clamp(60px, 18vw, 130px);
+  }
+  .role br {
+    display: none;
+  }
+  .side.r .role span {
+    display: inline;
+  }
+  .hero .note {
+    display: none;
+  }
 }
-
-.hero-image img {
-    max-width: 100%;
-    height: auto;
-    transition: transform 0.3s ease;
+@media (min-width: 901px) {
+  .hero {
+    --h: clamp(500px, 88svh, 800px);
+    --t: min(8.6vw, 15.5vh, 140px);
+    height: var(--h);
+    min-height: 0;
+    padding-top: 92px;
+  }
+  .hero h1 {
+    font-size: var(--t);
+  }
+  .stage {
+    width: min(940px, 64vw, calc((var(--h) - 104px - var(--t)) * 1.8));
+    margin-top: -4px;
+  }
+  .side {
+    bottom: 26px;
+  }
+  .side.r {
+    bottom: 44px;
+  }
+  .sub {
+    font-size: clamp(20px, 1.7vw, 25px);
+  }
+  .hero .cta {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .hero .btn {
+    min-height: 48px;
+    padding: 8px 22px;
+    font-size: 16px;
+  }
+  .role {
+    line-height: 1.4;
+  }
+  .hero .bug {
+    width: 84px;
+  }
 }
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(450px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.hero .note {
+  margin-bottom: 16px;
 }
-
-@media (max-width: 1200px) {
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .hero p {
-        font-size: 1.25rem;
-    }
-}
-
-@media (max-width: 992px) {
-    .hero {
-        flex-direction: column;
-        height: auto;
-        padding: 15%;
-    }
-
-    .hero-text {
-        max-width: 100%;
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .hero-image {
-        max-width: 100%;
-        margin: 0 auto;
-    }
-}
-
-@media (max-width: 768px) {
-    .hero h1 {
-        font-size: 2rem;
-    }
-
-    .hero p {
-        font-size: 1rem;
-    }
-
-    .hero button {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-    }
+.resume {
+  font-weight: 700;
 }

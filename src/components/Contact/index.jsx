@@ -1,26 +1,31 @@
-import React, { useRef, useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import waveArt from "../../assets/art/wave.webp";
+import { profile } from "../../data/profile";
+import { usePlayground } from "../../context/playground";
+import Bug from "../Bug";
 import "./styles.css";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "framer-motion";
 
 const WEB3FORMS_ACCESS_KEY = "1f816557-8ba9-4651-ae0b-184e5dad20ef"; // Web3Forms public access key
 
-const Contact = () => {
-  const ref = useRef(null);
-  const formRef = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const controls = useAnimation();
-  const [status, setStatus] = useState("");
+const STATUS = {
+  "": "",
+  SENDING: "Sending your message.",
+  SUCCESS: "Thank you for reaching out! I'll be in touch soon.",
+  ERROR: "Something went wrong. Please try again later, or email me directly.",
+};
 
-  useEffect(() => {
-    if (inView) {
-      controls.start({ opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } });
-    }
-  }, [inView, controls]);
+export default function Contact() {
+  const formRef = useRef(null);
+  const sending = useRef(false);
+  const [status, setStatus] = useState("");
+  const { message, setMessage } = usePlayground();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus("");
+    // A ref, not state: two submits in the same instant must not both get through.
+    if (sending.current) return;
+    sending.current = true;
+    setStatus("SENDING");
     const formData = new FormData(formRef.current);
     formData.set("access_key", WEB3FORMS_ACCESS_KEY);
     try {
@@ -32,82 +37,76 @@ const Contact = () => {
       if (result.success) {
         setStatus("SUCCESS");
         formRef.current.reset();
+        setMessage("");
       } else {
         setStatus("ERROR");
       }
-    } catch (error) {
+    } catch {
       setStatus("ERROR");
+    } finally {
+      sending.current = false;
     }
   };
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={controls}
-      className="contact-dark-bg"
-    >
-      <div className="contact-animated-bg" />
-      <div className="contact-dark-2col">
-        <div className="contact-dark-left">
-          <h2 className="contact-dark-heading">We'd Love to Hear From You</h2>
-          <p className="contact-dark-desc">Whether it's feedback, ideas, or just a hello, I'm here.</p>
-          <div className="contact-dark-info-list">
-            <div className="contact-dark-info-item">
-              <span className="contact-dark-info-icon" role="img" aria-label="email">✉️</span>
-              <span>harshitverma2103@gmail.com</span>
-            </div>
-            <div className="contact-dark-info-item">
-              <span className="contact-dark-info-icon" role="img" aria-label="phone">📞</span>
-              <span>+91 8445260212</span>
-            </div>
-            <div className="contact-dark-info-item">
-              <span className="contact-dark-info-icon" role="img" aria-label="location">📍</span>
-              <span>India</span>
-            </div>
+    <section className="band contact" id="contact" data-section="contact">
+      <div className="in">
+        <div className="cg">
+          <div>
+            <h2>Let&apos;s build quality software together</h2>
+            <p className="lead">A role, an idea, or a bug you found on this page.</p>
+            <p className="reach">
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+              <span>{profile.location}</span>
+            </p>
+            <img
+              src={waveArt}
+              alt="Repro waving with a happy face"
+              width="1100"
+              height="1200"
+              loading="lazy"
+            />
           </div>
-        </div>
-        <div className="contact-dark-right">
-          <form className="contact-dark-form" ref={formRef} onSubmit={handleSubmit}>
-            <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-            <label htmlFor="name">Name</label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              className="contact-dark-input"
-              required
-            />
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              className="contact-dark-input"
-              required
-            />
-            <label htmlFor="message">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              className="contact-dark-input contact-dark-textarea"
-              required
-              rows={5}
-            />
+          <form className="contact-form" ref={formRef} onSubmit={handleSubmit}>
+            <label htmlFor="name">
+              Name
+              <input id="name" type="text" name="name" autoComplete="name" required />
+            </label>
+            <label htmlFor="email">
+              Email
+              <input id="email" type="email" name="email" autoComplete="email" required />
+            </label>
+            <label htmlFor="message">
+              Message
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </label>
             {/* Honeypot for spam protection */}
-            <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} tabIndex="-1" autoComplete="off" />
-            <button type="submit" className="contact-dark-btn">Send Message</button>
-            {status === "SUCCESS" && (
-              <div className="contact-dark-success">Thank you for reaching out! I'll be in touch soon.</div>
-            )}
-            {status === "ERROR" && (
-              <div className="contact-dark-error">Something went wrong. Please try again later.</div>
-            )}
+            <input
+              type="checkbox"
+              name="botcheck"
+              hidden
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+            <button type="submit" className="btn" disabled={status === "SENDING"}>
+              Send message
+            </button>
+            <p className={`status ${status.toLowerCase()}`} role="status">
+              {STATUS[status]}
+            </p>
           </form>
         </div>
+        <Bug id="null" style={{ right: "2%", top: "-30px" }} />
       </div>
-    </motion.div>
+    </section>
   );
-};
-
-export default Contact; 
+}

@@ -1,0 +1,250 @@
+.auto :focus-visible {
+  outline-color: var(--yellow);
+}
+.rooms {
+  padding: 0 max(2vw, 10px);
+  display: grid;
+  gap: 22px;
+}
+.room {
+  border-radius: clamp(30px, 4vw, 56px);
+  padding: clamp(30px, 4.4vw, 64px) clamp(18px, 4.4vw, 64px);
+  position: relative;
+}
+.room .in {
+  max-width: 1220px;
+}
+.auto {
+  background: radial-gradient(120% 130% at 12% 0, #4768ff, var(--cobalt) 52%);
+  color: #fff;
+}
+.apir {
+  background: radial-gradient(120% 130% at 88% 0, #ff9a55, var(--orange) 55%);
+}
+.dbr {
+  background: radial-gradient(120% 130% at 12% 0, #ffdf85, var(--yellow) 55%);
+}
+@media (min-width: 1000px) and (min-height: 760px) {
+  .room {
+    position: sticky;
+    top: 88px;
+    min-height: calc(100svh - 110px);
+    display: grid;
+    align-items: center;
+    box-shadow: 0 -14px 40px #1e1c2826;
+  }
+  .room .in {
+    width: 100%;
+  }
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+}
+.pic {
+  display: block;
+  width: min(300px, 70%);
+  margin-top: 18px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #1e1c2826;
+  border-radius: 99px;
+  padding: 5px;
+  width: fit-content;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+.tabs button[aria-pressed="true"] {
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 3px 9px #1e1c2833;
+}
+.ed {
+  background: #17151f;
+  color: #f3efff;
+  border-radius: 26px;
+  overflow: hidden;
+  font: 14px/1.65 var(--mono);
+  box-shadow: 0 26px 44px #1e1c2840;
+}
+.ed pre {
+  margin: 0;
+  padding: 22px 24px;
+  overflow-x: auto;
+  font: inherit;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.k {
+  color: #c3aeff;
+}
+.s {
+  color: #ffd75e;
+}
+.c {
+  color: #a9a5bd;
+}
+.ok {
+  color: #6ee7a8;
+}
+.no {
+  color: #ff9a8f;
+}
+.out {
+  border-top: 2px solid #34314a;
+  padding: 18px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  min-height: 140px;
+  align-content: start;
+}
+.out .f {
+  grid-column: 1/-1;
+}
+.console {
+  background: #fffdf8;
+  border-radius: 30px;
+  padding: 12px;
+  box-shadow: 0 26px 44px #7a2c0040;
+  color: var(--ink);
+}
+.reqs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.reqs button,
+.q button {
+  text-align: left;
+  border: 0;
+  background: #f5ead6;
+  border-radius: 18px;
+  min-height: 50px;
+  padding: 8px 16px;
+  font: 600 14px var(--mono);
+  overflow-wrap: anywhere;
+}
+.reqs button[aria-pressed="true"],
+.q button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.url {
+  display: flex;
+  gap: 10px;
+  padding: 12px 4px 12px 14px;
+  align-items: center;
+}
+.url code {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font: 600 15px var(--mono);
+}
+.console .ed {
+  box-shadow: none;
+  border-radius: 20px;
+}
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 14px 14px 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.q {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.q button {
+  background: #fffdf8;
+  font:
+    700 16px Figtree,
+    sans-serif;
+  min-height: 56px;
+}
+.res table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.res td {
+  padding: 11px 24px;
+  border-top: 1.5px solid #eee1c8;
+}
+.res td:last-child {
+  text-align: right;
+  color: var(--soft);
+}
+.res {
+  background: #fffdf8;
+  border-radius: 26px;
+  overflow: hidden;
+  margin-top: 14px;
+  box-shadow: 0 20px 36px #7a540033;
+}
+.res tbody tr:first-child td {
+  border: 0;
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .out,
+  .reqs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ed pre {
+    font-size: 13px;
+    padding: 18px;
+  }
+  .res td {
+    padding: 11px 16px;
+  }
+}
+.rooms {
+  position: relative;
+}
+.rooms-top {
+  position: absolute;
+  top: 0;
+}
+.auto .btn {
+  margin-top: 22px;
+}
+.bar code {
+  font: 600 14px var(--mono);
+}
+.apir .lead + p {
+  margin-top: 16px;
+}
+.console pre {
+  min-height: 214px;
+}
+.stat .pass {
+  color: var(--pass);
+}
+.stat .fail {
+  color: var(--fail);
+}

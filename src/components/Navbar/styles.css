@@ -1,109 +1,100 @@
-.navbar {
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     padding: 1rem 5%;
-     margin-top: 10px;
-     background-color: var(--header-background);
-     position: relative;
-     border-radius: var(--border-radius);
-     box-shadow: var(--shadow);
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  padding: 12px max(4vw, 16px);
+  height: 80px;
 }
-
-.navbar-logo {
-     font-size: 2rem;
-     color: var(--white-color);
+.nav > div {
+  max-width: 1240px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px 7px 22px;
+  border-radius: 99px;
+  background: #fffdf8;
+  box-shadow:
+    0 10px 30px #4a2d8a24,
+    inset 0 -3px 0 #ece0cb;
 }
-
-.navbar-logo .code-symbol {
-     color: var(--primary-color);
+.logo {
+  font: 400 22px var(--disp);
+  text-decoration: none;
+  margin-right: auto;
+  white-space: nowrap;
+  color: var(--cobalt);
 }
-
-.navbar-menu {
-     display: flex;
-     gap: 2rem;
+.nav li a {
+  display: block;
+  padding: 10px 13px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
 }
-
-.navbar-menu ul {
-     list-style: none;
-     display: flex;
-     gap: 1.8rem;
-     margin: 0;
-     padding: 0;
+.nav ul {
+  display: flex;
 }
-
-.navbar-menu ul li {
-     display: flex;
+.nav li a:hover {
+  background: #efe8ff;
 }
-
-.navbar-menu ul li .link {
-     text-decoration: none;
-     color: var(--white-color);
-     font-size: 1.2rem;
-     transition: color 0.3s ease;
-     cursor: pointer;
-     border-radius: var(--border-radius);
-     padding: 0.2em 0.7em;
-     position: relative;
-     overflow: hidden;
+.nav li a.on {
+  background: var(--ink);
+  color: #fff;
 }
-
-.navbar-menu ul li .link::after {
-     content: "";
-     position: absolute;
-     left: 50%;
-     bottom: 0.15em;
-     width: 0;
-     height: 2px;
-     background: var(--primary-color);
-     transition: width 0.3s cubic-bezier(0.4,0,0.2,1), left 0.3s cubic-bezier(0.4,0,0.2,1);
-     border-radius: 2px;
+.cov {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 10px;
+  white-space: nowrap;
 }
-
-.navbar-menu ul li .link:hover::after,
-.navbar-menu ul li .link:focus::after {
-     width: 90%;
-     left: 5%;
+.cov i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(#fffdf8 52%, #0000 54%),
+    conic-gradient(var(--orange) calc(var(--p, 10) * 1%), #ece0cb 0);
 }
-
-.navbar-menu-icon {
-     display: none;
-     font-size: 1.5rem;
-     cursor: pointer;
-     color: var(--primary-color);
+.menu-btn {
+  display: none;
+  border: 0;
+  background: var(--yellow);
+  border-radius: 99px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 800;
 }
-
-@media (max-width: 768px) {
-     .navbar-menu {
-          display: none;
-          flex-direction: column;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          background-color: var(--header-background);
-          z-index: 100;
-          padding: 1rem 0;
-          align-items: center;
-          border-radius: 0 0 var(--border-radius) var(--border-radius);
-          box-shadow: var(--shadow);
-     }
-
-     .navbar-menu.active {
-          display: flex;
-     }
-
-     .navbar-menu ul {
-          flex-direction: column;
-          align-items: center;
-          gap: 1rem;
-     }
-
-     .navbar-menu ul li .link {
-          font-size: 1.5rem;
-     }
-
-     .navbar-menu-icon {
-          display: block;
-     }
+@media (max-width: 1080px) {
+  .nav ul {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .nav ul.open {
+    display: grid;
+    position: absolute;
+    top: 80px;
+    left: 16px;
+    right: 16px;
+    padding: 12px;
+    background: #fffdf8;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px #1e1c2840;
+  }
+  .nav ul.open a {
+    padding: 13px 18px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .cov {
+    font-size: 0;
+    gap: 0;
+    padding: 0 6px;
+  }
 }
