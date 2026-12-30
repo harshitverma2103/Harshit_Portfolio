@@ -2,7 +2,7 @@
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 20;
-  padding: 12px max(4vw, 16px);
+  padding: 12px max(5vw, 16px);
   height: 80px;
 }
 .nav > div {
@@ -43,47 +43,38 @@
   background: var(--ink);
   color: #fff;
 }
-.cov {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 0 10px;
-  white-space: nowrap;
+.nav-resume,
+.menu-btn {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 6px 20px 8px;
+  font-size: 15px;
 }
-.cov i {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(#fffdf8 52%, #0000 54%),
-    conic-gradient(var(--orange) calc(var(--p, 10) * 1%), #ece0cb 0);
+.menu-resume {
+  display: none;
 }
 .menu-btn {
   display: none;
-  border: 0;
-  background: var(--yellow);
-  border-radius: 99px;
-  min-height: 44px;
-  padding: 0 20px;
-  font-weight: 800;
 }
 @media (max-width: 1080px) {
   .nav ul {
     display: none;
   }
   .menu-btn {
-    display: block;
+    display: inline-flex;
   }
   .nav ul.open {
     display: grid;
     position: absolute;
     top: 80px;
-    left: 16px;
-    right: 16px;
+    left: max(5vw, 16px);
+    right: max(5vw, 16px);
     padding: 12px;
+    /* A phone held sideways is shorter than the menu. */
+    max-height: calc(100svh - 92px);
+    overflow-y: auto;
     background: #fffdf8;
-    border-radius: 30px;
+    border-radius: var(--r-m);
     box-shadow: 0 20px 50px #1e1c2840;
   }
   .nav ul.open a {
@@ -91,10 +82,11 @@
     font-size: 18px;
   }
 }
-@media (max-width: 560px) {
-  .cov {
-    font-size: 0;
-    gap: 0;
-    padding: 0 6px;
+@media (max-width: 440px) {
+  .nav-resume {
+    display: none;
+  }
+  .menu-resume {
+    display: block;
   }
 }

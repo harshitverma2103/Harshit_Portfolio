@@ -1,7 +1,7 @@
 // The keyboard in the toolbox and the table in the database lab both read this list.
 export const areaColors = {
   Automation: { background: "#3D60F5", color: "#fff" },
-  Languages: { background: "#FFFAF0" },
+  Languages: { background: "#F7E6C4" },
   API: { background: "#FF7B2E" },
   Data: { background: "#B49BFF" },
   Craft: { background: "#FFC93C" },

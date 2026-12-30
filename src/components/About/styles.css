@@ -1,6 +1,8 @@
 .about {
   background: var(--lav);
-  padding-bottom: clamp(60px, 8vw, 120px);
+}
+.about .kick {
+  margin-bottom: 18px;
 }
 .say {
   font:
@@ -41,7 +43,7 @@
 .facts img {
   width: 340px;
   max-width: none;
-  margin: -40px -20px -150px;
+  margin: -40px -20px calc(-38px - var(--space));
   position: relative;
   z-index: 3;
 }
@@ -55,7 +57,7 @@
   }
   .facts img {
     width: 260px;
-    margin: 0 auto -110px;
+    margin: 0 auto calc(-50px - var(--space));
   }
 }
 .say img {

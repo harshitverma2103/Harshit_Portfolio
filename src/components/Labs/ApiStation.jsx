@@ -29,6 +29,7 @@ export default function ApiStation() {
     <section className="room apir" data-section="automation">
       <div className="in split">
         <div>
+          <p className="kick">Labs</p>
           <h2>API testing station</h2>
           <p className="lead">
             Send a request and read the assertions. A good API test checks the failures too.

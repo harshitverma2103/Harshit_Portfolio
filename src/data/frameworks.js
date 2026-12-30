@@ -9,15 +9,40 @@ export const featured = {
   alt: "A 3D phone with chat bubbles, a clock and a green check",
   about:
     "An end-to-end suite for the flows a CRM can't afford to get wrong: generating messages, scheduling them and following up.",
-  points: [
-    "Page Object Model keeps page details apart from test logic.",
-    "Postman checks status codes, payloads and data consistency behind the UI.",
+  where: "Case study: MiM-Essay",
+  study: [
+    [
+      "What I automated",
+      "Message generation, scheduling and follow-ups in Playwright. Page objects keep page details apart from test logic.",
+    ],
+    [
+      "Behind the UI",
+      "Postman checks on status codes, payloads and data consistency.",
+    ],
+    [
+      "What I tested by hand",
+      "How the AI-driven messages, scheduling and follow-ups behave, through exploratory testing.",
+    ],
+    [
+      "How I worked",
+      "Test planning, estimation and defect tracking with developers and product, inside Agile sprints.",
+    ],
   ],
   tools: ["Playwright", "JavaScript", "Page Object Model", "Postman"],
   result: ["45%", "less manual testing effort on critical CRM workflows"],
 };
 
-// Paste a repository address into `repo` and its "View repository" button appears.
+const repo = "https://github.com/harshitverma2103/Harshit_Portfolio";
+
+// How this site itself is tested.
+export const selfTest = [
+  { label: "Test runs", href: `${repo}/actions/workflows/tests.yml` },
+  { label: "Test plan", href: `${repo}/blob/main/docs/qa/test-plan.md` },
+  { label: "Bug reports", href: `${repo}/blob/main/docs/qa/bug-reports.md` },
+  { label: "Flaky test story", href: `${repo}/blob/main/docs/qa/flaky-test.md` },
+];
+
+// A card appears on the page only once its `repo` has an address.
 export const frameworks = [
   {
     name: "Selenium framework",
@@ -42,8 +67,9 @@ export const frameworks = [
     color: "#FF8A45",
     art: playwrightArt,
     alt: "Three 3D browser windows with a play button",
-    about: "End-to-end testing in JavaScript.",
-    tools: ["Playwright", "JavaScript"],
-    repo: "",
+    about:
+      "Browser tests for a practice shop: registration, login and category filtering, built on page objects.",
+    tools: ["Playwright", "JavaScript", "Page Object Model"],
+    repo: "https://github.com/harshitverma2103/playwright-e2e-framework",
   },
 ];

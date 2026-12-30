@@ -4,10 +4,13 @@
   gap: 36px;
   align-items: end;
 }
+.tool-top .note {
+  margin-top: 12px;
+}
 .lcd {
   background: var(--ink);
   color: #fff;
-  border-radius: 30px;
+  border-radius: var(--r-m);
   padding: 26px 30px;
   min-height: 174px;
   box-shadow:
@@ -30,7 +33,7 @@
 .kb {
   margin-top: 34px;
   padding: clamp(12px, 2vw, 26px);
-  border-radius: 40px;
+  border-radius: var(--r-l);
   background: linear-gradient(#fffdf8, #f3e6cd);
   box-shadow:
     inset 0 -12px 0 #dcc9a6,
@@ -45,7 +48,7 @@
   --k: #fff;
   grid-column: span 2;
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--r-s);
   padding: 0 0 12px;
   background: color-mix(in oklab, var(--k), #000 27%);
   transition:
@@ -104,7 +107,6 @@
   }
   .tool-top {
     gap: 22px;
-    padding-top: 40px;
   }
 }
 @media (max-width: 560px) {
@@ -130,7 +132,6 @@
   }
   .kb {
     gap: 8px;
-    border-radius: 28px;
   }
   .key.sp.w span {
     font-size: 15px;
@@ -148,10 +149,50 @@
   }
 }
 
+/* On laptops the whole board fits on one screen under the menu bar: the keys
+   share whatever height is left after the heading, the gaps and the last row. */
 @media (min-width: 901px) {
+  .tool-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .tool-top h2 {
+    white-space: nowrap;
+  }
+  .tool-top .note {
+    margin-top: 10px;
+  }
+  .lcd {
+    min-height: 126px;
+    padding: 18px 28px;
+  }
+  .lcd h3 {
+    font-size: clamp(28px, 2.6vw, 36px);
+    margin-bottom: 0;
+  }
+  .lcd p {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .kb {
+    margin-top: 20px;
+    padding: 18px 22px 30px;
+    gap: 10px 12px;
+  }
   .key span {
-    height: 84px;
+    height: clamp(62px, calc((100svh - 480px) / 4), 98px);
     padding: 10px 14px;
+  }
+  .key.sp.w span {
+    height: 46px;
+  }
+}
+/* Narrow laptops: smaller labels stay on one line, so short keys don't clip. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .key span {
+    padding-inline: 10px;
+    font-size: 13px;
   }
 }
 @media (min-width: 561px) and (max-width: 900px) {

@@ -53,6 +53,7 @@ export default function Contact() {
       <div className="in">
         <div className="cg">
           <div>
+            <p className="kick">Contact</p>
             <h2>Let&apos;s build quality software together</h2>
             <p className="lead">A role, an idea, or a bug you found on this page.</p>
             <p className="reach">

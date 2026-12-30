@@ -1,5 +1,4 @@
 import { bugs } from "../../data/bugs";
-import { results } from "../../data/results";
 import { usePlayground } from "../../context/playground";
 import "./styles.css";
 
@@ -9,14 +8,17 @@ export default function BugLog() {
   return (
     <section className="band dark" id="log" data-section="log">
       <div className="in">
+        <p className="kick">Bug log</p>
         <h2>Bug hunter&apos;s log</h2>
         <p className="lead">
-          Five species are loose on this page. Catch them all.{" "}
-          <b>
-            {caught.length === bugs.length
-              ? "All 5 caught. You should work in QA."
-              : `${caught.length} of ${bugs.length} caught.`}
-          </b>
+          {caught.length === bugs.length ? (
+            <b>All five caught. You should work in QA.</b>
+          ) : (
+            <>
+              Five species are loose on this page. Catch them all.{" "}
+              <b>{`${caught.length} of ${bugs.length} caught.`}</b>
+            </>
+          )}
         </p>
         <div className="jars">
           {bugs.map((bug) => {
@@ -38,18 +40,6 @@ export default function BugLog() {
             );
           })}
         </div>
-        <h3 className="results-title">Results from the field</h3>
-        <dl className="results">
-          {results.map(({ figure, what, where }) => (
-            <div key={what}>
-              <dt>{figure}</dt>
-              <dd>
-                {what}
-                <small>{where}</small>
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

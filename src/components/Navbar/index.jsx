@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { navLinks, profile } from "../../data/profile";
-import { useCoverage } from "../../hooks/useCoverage";
+import { useActiveSection } from "../../hooks/useActiveSection";
 import "./styles.css";
+
+const resume = { href: profile.resumeUrl, target: "_blank", rel: "noopener noreferrer" };
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const { percent, active } = useCoverage();
+  const active = useActiveSection();
 
   return (
     <nav className="nav" aria-label="Main">
@@ -26,14 +28,19 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          {/* Phones have no room for the button, so the menu carries it. */}
+          <li className="menu-resume">
+            <a {...resume} onClick={() => setOpen(false)}>
+              Resume
+            </a>
+          </li>
         </ul>
-        <span className="cov" title="Share of sections you have visited">
-          <i style={{ "--p": percent }} />
-          <span>{percent}% covered</span>
-        </span>
+        <a className="btn nav-resume" {...resume}>
+          Resume
+        </a>
         <button
           type="button"
-          className="menu-btn"
+          className="btn y menu-btn"
           aria-expanded={open}
           aria-controls="nav-links"
           onClick={() => setOpen(!open)}

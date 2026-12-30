@@ -7,7 +7,7 @@
   gap: 22px;
 }
 .room {
-  border-radius: clamp(30px, 4vw, 56px);
+  border-radius: var(--r-l);
   padding: clamp(30px, 4.4vw, 64px) clamp(18px, 4.4vw, 64px);
   position: relative;
 }
@@ -24,7 +24,8 @@
 .dbr {
   background: radial-gradient(120% 130% at 12% 0, #ffdf85, var(--yellow) 55%);
 }
-@media (min-width: 1000px) and (min-height: 760px) {
+/* Labs stack like cards, but only on screens tall enough to show a whole one. */
+@media (min-width: 1000px) and (min-height: 940px) {
   .room {
     position: sticky;
     top: 88px;
@@ -74,7 +75,7 @@
 .ed {
   background: #17151f;
   color: #f3efff;
-  border-radius: 26px;
+  border-radius: var(--r-m);
   overflow: hidden;
   font: 14px/1.65 var(--mono);
   box-shadow: 0 26px 44px #1e1c2840;
@@ -122,7 +123,7 @@
 }
 .console {
   background: #fffdf8;
-  border-radius: 30px;
+  border-radius: var(--r-m);
   padding: 12px;
   box-shadow: 0 26px 44px #7a2c0040;
   color: var(--ink);
@@ -137,7 +138,7 @@
   text-align: left;
   border: 0;
   background: #f5ead6;
-  border-radius: 18px;
+  border-radius: var(--r-s);
   min-height: 50px;
   padding: 8px 16px;
   font: 600 14px var(--mono);
@@ -161,7 +162,7 @@
 }
 .console .ed {
   box-shadow: none;
-  border-radius: 20px;
+  border-radius: var(--r-s);
 }
 .stat {
   display: flex;
@@ -197,7 +198,7 @@
 }
 .res {
   background: #fffdf8;
-  border-radius: 26px;
+  border-radius: var(--r-m);
   overflow: hidden;
   margin-top: 14px;
   box-shadow: 0 20px 36px #7a540033;
@@ -236,7 +237,7 @@
 .bar code {
   font: 600 14px var(--mono);
 }
-.apir .lead + p {
+.room .lead + p {
   margin-top: 16px;
 }
 .console pre {

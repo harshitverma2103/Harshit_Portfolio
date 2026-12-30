@@ -14,12 +14,13 @@ export default function Toolbox() {
   };
 
   return (
-    <section className="band" id="toolbox" data-section="toolbox">
+    <section className="band toolbox" id="toolbox" data-section="toolbox">
       <div className="in">
         <div className="tool-top">
           <div>
+            <p className="kick">Skills</p>
             <h2>My testing toolbox</h2>
-            <p className="lead">Press a key to see what each tool is for.</p>
+            <p className="note">Press a key to see what each tool is for.</p>
           </div>
           <div className="lcd" aria-live="polite">
             <small>{current.area}</small>
@@ -46,13 +47,13 @@ export default function Toolbox() {
           <button
             type="button"
             className="key sp w"
-            style={keyStyle(areaColors.Languages)}
+            style={keyStyle({ background: "#FFFAF0" })}
             onClick={surprise}
           >
             <span>Surprise me</span>
           </button>
         </div>
-        <Bug id="edge" style={{ right: "34%", top: "-56px" }} />
+        <Bug id="edge" style={{ right: "5%", top: "-56px" }} />
       </div>
     </section>
   );
