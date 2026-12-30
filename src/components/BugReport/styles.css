@@ -13,7 +13,7 @@
   width: min(520px, calc(100vw - 32px));
   padding: 30px;
   border: 0;
-  border-radius: 36px;
+  border-radius: var(--r-m);
   background: #fffdf8;
   color: var(--ink);
 }
@@ -24,7 +24,8 @@
   font: 400 34px var(--disp);
   margin-bottom: 6px;
 }
-@media (max-width: 560px) {
+/* The full label only fits beside the content on wide screens. */
+@media (max-width: 1599px) {
   .fab {
     width: 60px;
     min-height: 60px;
@@ -35,6 +36,19 @@
   }
   .fab img {
     display: block;
+  }
+}
+/* On laptops the label comes back on hover or keyboard focus. */
+@media (min-width: 901px) and (max-width: 1599px) {
+  .fab:is(:hover, :focus-visible) {
+    width: auto;
+    padding: 10px 26px;
+  }
+  .fab:is(:hover, :focus-visible) span {
+    display: inline;
+  }
+  .fab:is(:hover, :focus-visible) img {
+    display: none;
   }
 }
 .report p {

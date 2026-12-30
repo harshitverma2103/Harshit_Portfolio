@@ -11,7 +11,12 @@
   --pass: #0b7a4b;
   --fail: #c4281c;
   --line: 0 solid #0000;
-  --r: 30px;
+  /* Three corner sizes: controls, inner panels, and large cards. */
+  --r-s: 20px;
+  --r-m: 28px;
+  --r-l: clamp(30px, 4vw, 44px);
+  /* The gap above and below every section. */
+  --space: clamp(48px, 5vw, 72px);
   --disp: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
   --hand: "Shantell Sans", "Comic Sans MS", cursive;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -44,7 +49,7 @@ h2 {
   letter-spacing: -0.015em;
 }
 h2 {
-  font-size: clamp(38px, 5.4vw, 76px);
+  font-size: clamp(38px, 4.3vw, 62px);
 }
 h3 {
   font:
@@ -85,7 +90,9 @@ button {
 }
 .band {
   position: relative;
-  padding-block: clamp(64px, 9vw, 130px);
+  padding-block: var(--space);
+  /* Menu links land just above the heading, not at the top of the gap. */
+  scroll-margin-top: calc(24px - var(--space));
   padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
   padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
 }
@@ -93,6 +100,19 @@ button {
   max-width: 1240px;
   margin: auto;
   position: relative;
+}
+/* The menu's name for a section, above its heading. */
+.kick {
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 4px 13px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font:
+    700 14px/1.25 Figtree,
+    sans-serif;
+  letter-spacing: 0;
 }
 .lead {
   font-size: clamp(18px, 1.5vw, 21px);
@@ -175,7 +195,7 @@ textarea {
   min-height: 52px;
   padding: 12px 18px;
   border: 2px solid #0000;
-  border-radius: 18px;
+  border-radius: var(--r-s);
   background: #f5ead6;
   font-size: 16px;
   font-weight: 400;

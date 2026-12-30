@@ -1,19 +1,11 @@
 import { skills } from "./skills";
+// The file that runs in CI, so the code on show is always the code that runs.
+import portfolioSpec from "../../tests/portfolio.spec.js?raw";
 
 export const testCode = {
   Playwright: {
-    file: "portfolio.spec.js",
-    code: `test('the portfolio holds up', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 }))
-    .toHaveText("Hey, I'm Harshit!");
-
-  // no menu link leads nowhere
-  for (const link of await page.locator('nav a').all()) {
-    const id = await link.getAttribute('href');
-    await expect(page.locator(id)).toBeAttached();
-  }
-});`,
+    file: "tests/portfolio.spec.js",
+    code: portfolioSpec.trim(),
   },
   Selenium: {
     file: "PortfolioTest.java",
@@ -24,7 +16,7 @@ public void menuLinksResolve() {
   Assert.assertEquals(h1, "Hey, I'm Harshit!");
 
   // no menu link leads nowhere
-  for (WebElement a : driver.findElements(By.cssSelector("nav a"))) {
+  for (WebElement a : driver.findElements(By.cssSelector("nav a[href^='#']"))) {
     String id = a.getDomAttribute("href").substring(1);
     Assert.assertFalse(driver.findElements(By.id(id)).isEmpty());
   }
@@ -45,7 +37,7 @@ export const pageChecks = [
   },
   {
     name: "Every menu link resolves",
-    run: () => all("nav a").every((a) => document.querySelector(a.getAttribute("href"))),
+    run: () => all("nav a[href^='#']").every((a) => document.querySelector(a.getAttribute("href"))),
   },
   { name: "Every image has alt text", run: () => all("img").every((i) => i.hasAttribute("alt")) },
   {

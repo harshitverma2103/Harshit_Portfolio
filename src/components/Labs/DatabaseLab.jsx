@@ -11,9 +11,13 @@ export default function DatabaseLab() {
     <section className="room dbr" data-section="automation">
       <div className="in split">
         <div>
+          <p className="kick">Labs</p>
           <h2>Database lab</h2>
           <p className="lead">
             The UI says it saved. The database knows. Ask my skills table a question.
+          </p>
+          <p>
+            The rows are filtered from a list in the page; no database runs behind this page.
           </p>
           <div className="q">
             {queries.map((q) => (

@@ -8,7 +8,7 @@
   z-index: 40;
   width: min(400px, calc(100vw - 32px));
   padding: 16px 22px;
-  border-radius: 24px;
+  border-radius: var(--r-s);
   background: #fffdf8;
   box-shadow: 0 18px 44px #1e1c2850;
   transition: 0.25s;

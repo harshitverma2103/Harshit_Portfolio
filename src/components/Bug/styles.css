@@ -34,11 +34,30 @@
     visibility: hidden;
   }
 }
+.bug[data-b="flaky"] {
+  right: -3%;
+  top: 12%;
+}
 .bug[data-b="race"] {
   left: 4%;
   bottom: 0;
 }
+.bug[data-b="regress"] {
+  right: 32%;
+  top: -34px;
+}
 @media (max-width: 900px) {
+  /* The hero picture is wider than a phone, so measure from the screen edge instead.
+     On the left, clear of the report button. */
+  .bug[data-b="flaky"] {
+    right: auto;
+    left: calc(max(0px, (min(118vw, 820px) - 100vw) / 2) + 12px);
+    top: -10%;
+  }
+  .bug[data-b="regress"] {
+    right: 0;
+    top: -66px;
+  }
   .bug[data-b="race"] {
     left: auto;
     right: 0;

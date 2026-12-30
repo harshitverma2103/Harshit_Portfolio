@@ -1,48 +1,318 @@
-.journey {
-  padding-block: clamp(44px, 7vh, 90px);
+.jh .note {
+  margin-top: 8px;
 }
-.jh {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
+.journey ol,
+.journey ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
+/* Phones and tablets: a list of companies. Each one opens in place. */
 .road {
-  position: relative;
-  aspect-ratio: 2600/1000;
-  margin: -92px -2% 0;
+  display: none;
 }
-.road > img {
-  display: block;
+.journey .stops {
+  margin-top: 22px;
+  overflow: hidden;
+  background: #fffdf8;
+  border-radius: var(--r-m);
+  box-shadow: 0 20px 40px #6b4a1c24;
+}
+.stops > li + li {
+  border-top: 2px solid #f3e6cd;
+}
+.stop {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 14px;
+  gap: 14px;
+  align-items: center;
   width: 100%;
-  height: 100%;
-}
-.spot {
-  position: absolute;
+  padding: 14px 24px 14px 14px;
   border: 0;
   background: none;
-  padding: 0;
-  border-radius: 20px;
-  z-index: 1;
+  text-align: left;
+  line-height: 1.35;
 }
-.spot:hover {
-  background: #ffffff40;
+.stop:focus-visible {
+  outline-offset: -5px;
+  border-radius: var(--r-m);
 }
-.van {
+.stop img {
+  display: block;
+}
+.stop > span {
+  display: grid;
+  justify-items: start;
+}
+.stop b {
+  font: 400 21px/1.1 var(--disp);
+}
+.stop .r {
+  margin-top: 4px;
+  font-weight: 700;
+}
+.stop .when {
+  color: var(--soft);
+  font-size: 15px;
+}
+.here {
+  margin-top: 6px;
+  padding: 2px 12px;
+  background: var(--yellow);
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.stop::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.25s;
+}
+.stop[aria-expanded="true"]::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.job {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 22px 22px 28px;
+  scroll-margin-bottom: 8px;
+  background: color-mix(in oklab, var(--c), #fff 74%);
+  animation: job-in 0.3s ease-out;
+}
+@keyframes job-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.job h3 {
+  margin: 0;
+  font: 400 clamp(23px, 2.2vw, 28px) / 1.1 var(--disp);
+}
+.job .l {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #4a4556;
+}
+.job ul {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.job li {
+  position: relative;
+  padding-left: 26px;
+  line-height: 1.45;
+}
+.job li::before {
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  width: 7.4%;
-  z-index: 2;
-  pointer-events: none;
-  will-change: transform;
+  top: 0.3em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 2px #1e1c2830;
 }
-.van img {
+.win {
+  max-width: none;
+  margin-right: 56px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.win b {
   display: block;
-  width: 100%;
-  transform: translate(-50%, -95%);
+  margin-bottom: 4px;
+  font: 400 clamp(32px, 3.4vw, 46px) / 1 var(--disp);
 }
-.van.walk img {
-  animation: walk 0.42s ease-in-out infinite alternate;
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fffdf8;
+  font:
+    400 30px/1 Figtree,
+    sans-serif;
+}
+
+/* Laptops: a street. Each building stands above its own label, and details open below. */
+@media (min-width: 901px) {
+  .trip {
+    /* Buildings shrink on short screens so the open details still fit. */
+    --art: clamp(100px, calc(100svh - 622px), 210px);
+    --road: 44px;
+    overflow: hidden;
+    background: linear-gradient(#cfe0ff, #fff8ea 340px);
+    border-radius: var(--r-l);
+    box-shadow: 0 26px 50px #6b4a1c24;
+  }
+  .jh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 18px;
+    padding: 18px 40px 10px;
+  }
+  .journey h2 {
+    width: 100%;
+  }
+  .jh p {
+    margin: 0;
+  }
+  .jh .kick {
+    margin-bottom: 6px;
+  }
+  .street {
+    position: relative;
+  }
+  .street::before,
+  .street::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+  }
+  /* The road, with a lavender pavement behind the buildings. */
+  .street::before {
+    top: calc(var(--art) - 16px);
+    height: calc(var(--road) + 16px);
+    background: linear-gradient(
+      #cdb8fb 16px,
+      #fffdf8 16px 19px,
+      #4b4467 19px calc(100% - 3px),
+      #fffdf8 0
+    );
+  }
+  .street::after {
+    top: calc(var(--art) + var(--road) / 2 - 1px);
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #ffc96b 0 22px, #0000 22px 44px);
+  }
+  .journey .stops {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    overflow: visible;
+    background: linear-gradient(#0000 calc(var(--art) + var(--road)), #fffdf8 0);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .stops > li {
+    display: contents;
+  }
+  .stop {
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--art) 1fr;
+    gap: var(--road);
+    align-items: stretch;
+    padding: 0;
+    text-align: center;
+  }
+  .stop::after {
+    content: none;
+  }
+  .stop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    transform-origin: bottom;
+    transition: transform 0.25s;
+  }
+  .stop:is(:hover, [aria-expanded="true"]) img {
+    transform: scale(1.07);
+  }
+  .stop > span {
+    position: relative;
+    justify-items: center;
+    align-content: start;
+    margin: 0 10px;
+    padding: 14px 8px 12px;
+    border-radius: var(--r-s) var(--r-s) 0 0;
+  }
+  .stop b {
+    font-size: clamp(18px, 1.6vw, 22px);
+  }
+  .stop .r {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  /* Sits on the edge of the road, so it adds no height. */
+  .stop .here {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .stop:is(:hover, [aria-expanded="true"]) b {
+    color: var(--cobalt);
+  }
+  /* The chosen label and its details read as one folder tab. */
+  .stop[aria-expanded="true"] > span {
+    background: color-mix(in oklab, var(--c), #fff 74%);
+  }
+  .stop:focus-visible {
+    outline: none;
+  }
+  .stop:focus-visible b {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .job {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 20px 76px 22px 44px;
+  }
+  .job ul {
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .job li {
+    font-size: 16px;
+  }
+  .win {
+    margin: 0;
+  }
+}
+/* Repro stands on the road beside a building. */
+.van {
+  display: none;
+}
+@media (min-width: 901px) {
+  .van {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--art) + var(--road) * 0.7);
+    left: calc((var(--at) + 0.5) * 25% + min(var(--art) * 0.66, 12.5% - var(--art) * 0.24));
+    width: calc(var(--art) * 0.42);
+    height: auto;
+    pointer-events: none;
+    transform: translate(-50%, -95%);
+    transition: left 1.2s ease-in-out;
+  }
+  .van.walk {
+    animation: walk 0.42s ease-in-out infinite alternate;
+  }
 }
 @keyframes walk {
   from {
@@ -52,206 +322,56 @@
     transform: translate(-50%, -101%) rotate(4deg);
   }
 }
-.journey ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+
+.results-title {
+  font: 400 clamp(28px, 3vw, 42px) / 1.05 var(--disp);
+  margin: clamp(48px, 5vw, 72px) 0 0;
 }
-.jobs {
+.results {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.05fr 1.35fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 40px;
+  margin: 18px 0 0;
+}
+.results > div {
+  display: grid;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
   gap: 16px;
-  margin-top: -14px;
-  position: relative;
-  z-index: 3;
-  align-items: stretch;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 2px solid #dcc9a6;
 }
-.job {
-  --c: var(--yellow);
-  background: #fffdf8;
-  border-radius: 30px;
-  box-shadow: 0 20px 40px #6b4a1c24;
-  padding: 22px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  transition:
-    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
-    box-shadow 0.3s;
-  cursor: pointer;
-  border-top: 12px solid var(--c);
+.results dt {
+  font: 400 clamp(46px, 4.4vw, 60px) / 1 var(--disp);
+  color: var(--cobalt);
 }
-.job.on {
-  transform: translateY(-14px);
-  box-shadow: 0 34px 54px #6b4a1c3d;
-}
-.job .pic2,
-.job .seg {
-  display: none;
-}
-.job time {
-  font-weight: 800;
-  font-size: 15px;
-}
-.job h3 {
-  font: 400 24px/1.05 var(--disp);
-  margin: 6px 0 4px;
-}
-.job h3 button {
-  all: unset;
-  cursor: pointer;
-}
-.job h3 button:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-.job .r {
-  font-weight: 700;
+.results dd {
+  margin: 0;
   line-height: 1.35;
+  font-weight: 700;
 }
-.job .l {
-  font-size: 15px;
+.results dd span,
+.results small {
+  display: block;
+  font-size: 15.5px;
+  margin-top: 5px;
+}
+.results dd span {
+  font-weight: 400;
+}
+.results small {
   color: var(--soft);
 }
-.journey .job ul {
-  margin: 12px 0 16px;
-  display: grid;
-  gap: 7px;
-}
-.job li {
-  font-size: 15.5px;
-  line-height: 1.42;
-  padding-left: 24px;
-  position: relative;
-}
-.job li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.28em;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: inset 0 0 0 2px #1e1c2820;
-}
-.win {
-  margin-top: auto;
-  background: color-mix(in oklab, var(--c), #fff 62%);
-  border-radius: 18px;
-  padding: 11px 15px;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.win b {
-  font: 400 27px/1 var(--disp);
-  display: block;
-}
-.job.now {
-  --c: var(--yellow);
-  background: radial-gradient(120% 130% at 12% 0, #4768ff, var(--cobalt) 55%);
-  color: #fff;
-  border-top-color: var(--yellow);
-  padding: 26px 28px 28px;
-}
-.job.now h3 {
-  font-size: 36px;
-}
-.job.now .l {
-  color: #dfe5ff;
-}
-.job.now .r {
-  font-size: 19px;
-}
-.job.now li {
-  font-size: 17px;
-}
-.job.now h3 button:focus-visible {
-  outline-color: var(--yellow);
-}
-.job.now .win {
-  background: var(--yellow);
-}
-.here {
-  display: inline-block;
-  background: var(--yellow);
-  color: var(--ink);
-  border-radius: 99px;
-  padding: 3px 13px;
-  margin-left: 9px;
-  font-weight: 800;
-  font-size: 14px;
-}
-@media (max-width: 1100px) {
-  .jobs {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 1080px) {
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 900px) {
-  .road {
-    display: none;
-  }
-  .jobs {
+@media (max-width: 700px) {
+  .results {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    margin-top: 22px;
   }
-  .job,
-  .job.on {
-    transform: none;
-    cursor: default;
-  }
-  .job .pic2 {
-    display: block;
-    width: 78%;
-    margin: -6px auto 14px;
-  }
-  .job.now .pic2 {
-    width: 92%;
-  }
-  .job .seg {
-    display: block;
-    position: relative;
-    height: 112px;
-    margin: 0 0 0;
-  }
-  .job {
-    margin-bottom: 112px;
-  }
-  .job.now {
-    margin-bottom: 0;
-  }
-  .job .seg {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 0px);
-  }
-  .job {
-    position: relative;
-  }
-  .seg svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
-  }
-  .seg img {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 58px;
-    margin: -62px 0 0 -29px;
-  }
-}
-.win {
-  max-width: none;
-}
-@media (max-width: 900px) {
-  .job .pic2,
-  .job.now .pic2 {
-    max-width: 300px;
+  .results > div {
+    grid-template-columns: 6.6rem minmax(0, 1fr);
   }
 }

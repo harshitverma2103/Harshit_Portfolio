@@ -20,11 +20,11 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Journey />
+        <Projects />
         <Toolbox />
         <Labs />
-        <Projects />
         <BugLog />
-        <Journey />
         <Contact />
       </main>
       <Footer />

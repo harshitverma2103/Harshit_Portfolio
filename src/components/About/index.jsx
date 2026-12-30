@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section className="band about" id="about" data-section="about">
       <div className="in">
-        <h2 className="sr-only">About me</h2>
+        <h2 className="kick">About me</h2>
         <p className="say">
           I&apos;m a QA engineer. For <mark>2.5+ years</mark> I&apos;ve been finding the{" "}
           <img src={bugArt} alt="bugs" width="700" height="600" /> your users never should,{" "}

@@ -53,6 +53,7 @@ export default function AutomationLab() {
     <section className="room auto" data-section="automation">
       <div className="in split">
         <div>
+          <p className="kick">Labs</p>
           <h2>Automation lab</h2>
           <p className="lead">
             This page is the system under test. Press run, and six real checks execute on what

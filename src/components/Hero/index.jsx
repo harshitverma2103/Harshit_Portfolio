@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import heroArt from "../../assets/art/hero.webp";
 import { profile } from "../../data/profile";
 import { usePlayground } from "../../context/playground";
@@ -47,16 +47,17 @@ export default function Hero() {
           height="1110"
           alt="Repro, a 3D cartoon lab engineer in a helmet and white coat, holding a magnifying glass in front of a desk with four monitors"
         />
-        <Bug id="flaky" style={{ right: "-3%", top: "12%" }} />
+        <Bug id="flaky" />
       </div>
       <div className="side">
+        <p className="role">{profile.role}</p>
+        <p className="exp">{profile.experience}</p>
         {profile.availability && (
           <span className="avail">
             <i />
             {profile.availability}
           </span>
         )}
-        <p className="sub">{profile.tagline}</p>
         <div className="cta">
           <a className="btn" href="#projects">
             Explore My Work
@@ -68,22 +69,18 @@ export default function Hero() {
       </div>
       <div className="side r">
         <p className="note">That&apos;s Repro. Poke him, he&apos;s used to it.</p>
-        <p className="role">
-          {profile.roles.map((role, i) => (
-            <Fragment key={role}>
-              {i > 0 && (
-                <>
-                  {" "}
-                  <span>|</span>
-                  <br />{" "}
-                </>
-              )}
-              {role}
-            </Fragment>
+        <ul className="stack" aria-label="Technical stack">
+          {profile.stack.map((item) => (
+            <li key={item}>{item}</li>
           ))}
-        </p>
-        <a className="resume" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
-          View my resume
+        </ul>
+        <a
+          className="btn"
+          href={profile.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View My Resume
         </a>
       </div>
     </section>

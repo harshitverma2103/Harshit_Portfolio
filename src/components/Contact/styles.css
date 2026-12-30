@@ -4,7 +4,6 @@
   padding-bottom: 0;
 }
 .contact h2 {
-  font-size: clamp(42px, 7.4vw, 112px);
   color: var(--ink);
   max-width: 11em;
 }
@@ -22,7 +21,7 @@
 }
 .contact-form {
   background: #fffdf8;
-  border-radius: 40px;
+  border-radius: var(--r-l);
   padding: clamp(22px, 3vw, 40px);
   margin-bottom: 60px;
   box-shadow: 0 30px 60px #4a2d8a33;
@@ -52,12 +51,6 @@
   padding-block: 6px;
 }
 @media (min-width: 901px) {
-  .contact {
-    padding-top: clamp(28px, 5vh, 60px);
-  }
-  .contact h2 {
-    font-size: clamp(38px, 4.3vw, 68px);
-  }
   .cg {
     margin-top: 0;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
