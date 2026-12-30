@@ -3,11 +3,19 @@ export const profile = {
   name: "Harshit Verma",
   headline: "Hey, I'm Harshit!",
   tagline: "I break things so users don't have to.",
-  // The first things a recruiter reads, either side of the hero.
+  // The first things a recruiter reads, beside the robot.
   role: "QA Automation Engineer",
   experience: "2.5+ Years of Experience",
   stack: ["Playwright + JavaScript", "Selenium + Java", "API Testing + Postman", "SQL + MongoDB"],
-  // Shown as a small badge under the experience. Set to "" to hide it.
+  // The strip under the robot. Every figure is on the resume, under MiM-Essay.
+  proofFrom: "Results at MiM-Essay",
+  proof: [
+    ["70+", "critical defects found"],
+    ["100+", "test cases executed"],
+    ["50%", "shorter regression cycles"],
+    ["45%", "less manual testing effort"],
+  ],
+  // Shown as a small badge above the headline. Set to "" to hide it.
   availability: "Available, 30-day notice",
   resumeUrl: "https://drive.google.com/file/d/1xKbW3wcQmpn3gCwDll_tzdvUIE7-ydNT/view?usp=sharing",
   email: "harshitverma2103@gmail.com",
@@ -18,7 +26,6 @@ export const profile = {
 export const socials = [
   { label: "GitHub", href: "https://github.com/harshitverma2103" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/harshit2103/" },
-  { label: "Instagram", href: "https://www.instagram.com/harshitv._here/" },
   { label: "X", href: "https://x.com/Harshit56879251" },
 ];
 

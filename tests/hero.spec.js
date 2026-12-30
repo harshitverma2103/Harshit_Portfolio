@@ -21,26 +21,34 @@ for (const width of [390, 820, 1440]) {
 }
 
 for (const [width, layout] of [
-  [1440, "columns"],
-  [1024, "columns"],
-  [820, "pair"],
+  [1440, "side by side"],
+  [1024, "side by side"],
+  [820, "side by side"],
   [390, "stacked"],
 ]) {
-  test(`TC-18 the hero is laid out as ${layout} at ${width}px`, async ({ page }) => {
+  test(`TC-18 the hero is laid out ${layout} at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
-    const intro = await page.locator(".hero .role").boundingBox();
-    const stack = await page.locator(".hero .stack").boundingBox();
-    const robot = await page.locator(".stage").boundingBox();
-    const middle = robot.x + robot.width / 2;
+    await page.evaluate(() => document.fonts.ready);
+    const box = (selector) => page.locator(selector).boundingBox();
+    const robot = await box(".stage");
+    const button = await box(".hero .btn");
     if (layout === "stacked") {
-      expect(stack.y).toBeGreaterThan(intro.y + intro.height);
+      expect(robot.y).toBeGreaterThan(button.y + button.height);
     } else {
-      expect(intro.x + intro.width).toBeLessThan(middle);
-      expect(stack.x).toBeGreaterThan(middle);
+      // The robot shares the text's rows, and stands to the right of all of it.
+      expect(robot.y).toBeLessThan(button.y);
+      for (const part of [".role", ".exp", ".stack", ".hero .btn"]) {
+        const text = await box(part);
+        expect(text.x + text.width, part).toBeLessThan(robot.x + robot.width / 2);
+      }
     }
-    // Only on desktop does the robot share a row with the text.
-    expect(robot.y < stack.y).toBe(layout === "columns");
+    // The loose bug can be caught without getting in the way of the resume link.
+    const bug = await box(".hero .bug");
+    expect(bug.x).toBeGreaterThanOrEqual(0);
+    expect(bug.x + bug.width).toBeLessThanOrEqual(width);
+    const apart = bug.x >= button.x + button.width || bug.y >= button.y + button.height;
+    expect(apart).toBe(true);
   });
 }
 
@@ -52,3 +60,30 @@ test("TC-20 every menu link can be reached on a phone held sideways", async ({ p
   await last.evaluate((e) => e.scrollIntoView({ block: "nearest" }));
   await expect(last).toBeInViewport({ ratio: 1 });
 });
+
+for (const [width, height] of [
+  [1000, 700],
+  [1280, 600],
+  [1280, 720],
+  [1408, 762],
+  [1920, 1080],
+]) {
+  test(`TC-31 the first screen makes the whole case at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const box = (selector) => page.locator(selector).boundingBox();
+    const proof = await box(".proof");
+    expect(proof.y + proof.height).toBeLessThanOrEqual(height);
+    await expect(page.locator(".proof li")).toHaveCount(profile.proof.length);
+
+    // Top to bottom, each part starts after the one before it ends.
+    let floor = (await box(".nav > div")).y + (await box(".nav > div")).height;
+    for (const part of [".avail", ".hero h1", ".role", ".exp", ".stack", ".hero .btn"]) {
+      const { y, height: tall } = await box(part);
+      expect(y, part).toBeGreaterThanOrEqual(floor);
+      floor = y + tall;
+    }
+    expect(floor).toBeLessThanOrEqual(proof.y);
+  });
+}

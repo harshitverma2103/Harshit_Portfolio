@@ -23,7 +23,7 @@ TC cases are automated in [`tests/`](../../tests) and run in desktop Chromium an
 | TC-15 | High | Run axe on the page | No violations |
 | TC-16 | Low | Open the page with motion allowed | The 3D scene starts on desktop and stays off on phones |
 | TC-17 | Low | Visit every section | The menu marks the section on screen |
-| TC-18 | Medium | Open the hero at 390, 820, 1024 and 1440 pixels wide | Stacked on phones, side by side on tablets, three columns on desktop |
+| TC-18 | Medium | Open the hero at 390, 820, 1024 and 1440 pixels wide | Text above the robot on phones, text left and robot right from tablets up, and the loose bug is on screen and clear of the resume button |
 | TC-19 | High | Look for the resume in the menu bar at 390, 820 and 1440 pixels wide | It is in the bar, or in the menu on phones, and links to the resume |
 | TC-20 | Medium | Open the menu on a phone held sideways | Every link can be reached |
 | TC-21 | Medium | Choose Skills in the menu on common laptop sizes | The heading and the whole board fit on one screen |
@@ -31,11 +31,12 @@ TC cases are automated in [`tests/`](../../tests) and run in desktop Chromium an
 | TC-23 | High | Choose one company, then another | Only the chosen company's card shows |
 | TC-24 | Medium | Choose the same company again, or use the close button, by mouse and keyboard | The card closes and keyboard focus returns to the company |
 | TC-25 | High | Run axe with a job card open | No violations |
-| TC-26 | Medium | Choose Experience in the menu on a laptop | The whole work history fits on one screen |
+| TC-26 | Medium | Choose Experience in the menu on a laptop | The work history fills one screen, and does so again after a company is opened and closed |
 | TC-27 | Medium | On a laptop, choose each company in turn, then go back through them | Every company stays clickable, the details cover nothing and the page does not move |
 | TC-28 | Low | Compare the section headings and labels | Every heading is one size, and each section carries its menu name |
 | TC-29 | Medium | Use each menu link on a laptop | The section label lands just below the menu bar |
 | TC-30 | Medium | Share the link | It has a title, a description and a picture |
+| TC-31 | High | Open the page on a laptop and do not scroll | Role, skills, resume link and four results are all on the first screen, and nothing overlaps |
 
 ## Manual
 

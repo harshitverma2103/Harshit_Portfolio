@@ -232,3 +232,29 @@
     margin-top: 6px;
   }
 }
+
+/* Laptops: the picture gives up height so the whole case study fits on one screen. */
+@media (min-width: 1081px) {
+  .feat {
+    margin-top: 20px;
+  }
+  .feat .art img {
+    max-height: clamp(220px, calc(100svh - 480px), 400px);
+  }
+  .feat .body {
+    padding-block: 20px;
+    gap: 10px;
+  }
+  .feat-result {
+    margin-top: 4px;
+    padding-block: 9px;
+  }
+  .study {
+    padding-block: 22px 26px;
+  }
+  .study dd {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}

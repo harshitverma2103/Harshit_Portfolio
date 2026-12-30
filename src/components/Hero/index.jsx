@@ -39,7 +39,25 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" data-section="home">
-      <h1>{profile.headline}</h1>
+      <div className="intro">
+        {profile.availability && (
+          <p className="avail">
+            <i />
+            {profile.availability}
+          </p>
+        )}
+        <h1>{profile.headline}</h1>
+        <p className="role">{profile.role}</p>
+        <p className="exp">{profile.experience}</p>
+        <ul className="stack" aria-label="What I test with">
+          {profile.stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <a className="btn" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+          View My Resume
+        </a>
+      </div>
       <div className={`stage${live ? " on" : ""}`} ref={stageRef} onClick={poke}>
         <img
           src={heroArt}
@@ -47,41 +65,18 @@ export default function Hero() {
           height="1110"
           alt="Repro, a 3D cartoon lab engineer in a helmet and white coat, holding a magnifying glass in front of a desk with four monitors"
         />
+        <p className="note">That&apos;s Repro. Poke him, he&apos;s used to it.</p>
         <Bug id="flaky" />
       </div>
-      <div className="side">
-        <p className="role">{profile.role}</p>
-        <p className="exp">{profile.experience}</p>
-        {profile.availability && (
-          <span className="avail">
-            <i />
-            {profile.availability}
-          </span>
-        )}
-        <div className="cta">
-          <a className="btn" href="#projects">
-            Explore My Work
-          </a>
-          <a className="btn alt" href="#contact">
-            Let&apos;s Connect
-          </a>
-        </div>
-      </div>
-      <div className="side r">
-        <p className="note">That&apos;s Repro. Poke him, he&apos;s used to it.</p>
-        <ul className="stack" aria-label="Technical stack">
-          {profile.stack.map((item) => (
-            <li key={item}>{item}</li>
+      <div className="proof">
+        <p id="proof-title">{profile.proofFrom}</p>
+        <ul aria-labelledby="proof-title">
+          {profile.proof.map(([figure, what]) => (
+            <li key={what}>
+              <b>{figure}</b> <span>{what}</span>
+            </li>
           ))}
         </ul>
-        <a
-          className="btn"
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View My Resume
-        </a>
       </div>
     </section>
   );

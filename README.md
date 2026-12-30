@@ -7,7 +7,7 @@
 My portfolio site, tested the way I would test a product.
 
 - [Test plan](docs/qa/test-plan.md): risks, scope and approach
-- [Test cases](docs/qa/test-cases.md): 30 automated, 4 manual
+- [Test cases](docs/qa/test-cases.md): 31 automated, 4 manual
 - [Bug reports](docs/qa/bug-reports.md): real defects found in this site
 - [Flaky test](docs/qa/flaky-test.md): how I found the cause and fixed it
 - [Playwright tests](tests): desktop Chromium and mobile WebKit

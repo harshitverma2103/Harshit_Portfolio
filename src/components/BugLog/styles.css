@@ -102,3 +102,28 @@
     width: 110px;
   }
 }
+/* Laptops: the gaps shrink with the screen height, so the whole log fits under the menu bar. */
+@media (min-width: 1081px) {
+  .dark {
+    padding-bottom: clamp(36px, calc(100svh - 730px), var(--space));
+  }
+  .jars {
+    margin-top: clamp(50px, calc(100svh - 700px), 104px);
+  }
+}
+/* Narrow laptops wrap more text, so the cards start higher and use smaller type. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .jar {
+    padding: 72px 16px 18px;
+    gap: 8px;
+  }
+  .jar h3 {
+    font-size: 21px;
+  }
+  .jar p {
+    font-size: 15px;
+  }
+  .jar img {
+    width: 165px;
+  }
+}

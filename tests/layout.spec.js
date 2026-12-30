@@ -80,12 +80,20 @@ for (const [width, height] of [
   [1408, 762],
   [1280, 720],
 ]) {
-  test(`TC-26 the work history fits on one screen at ${width} by ${height}`, async ({ page }) => {
+  test(`TC-26 the work history fills one screen at ${width} by ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
     await page.locator("#journey").evaluate((e) => e.scrollIntoView());
     const panel = await page.locator(".trip").boundingBox();
     expect(panel.y + panel.height).toBeLessThanOrEqual(height);
+    // With nothing open it fills the screen, and it does again once the details close.
+    expect(height - (panel.y + panel.height)).toBeLessThan(50);
+    const company = page.locator(".stop").first();
+    await company.click();
+    await expect(page.locator(".job")).toBeVisible();
+    await company.click();
+    expect((await page.locator(".trip").boundingBox()).height).toBeCloseTo(panel.height, 0);
   });
 
   test(`TC-27 open details never cover or move a company at ${width} by ${height}`, async ({
@@ -98,7 +106,9 @@ for (const [width, height] of [
     await page.locator("#journey").evaluate((e) => e.scrollIntoView());
     const before = await page.evaluate(() => window.scrollY);
     // Forwards, then back again: going back is where the old map got stuck.
-    for (const i of [0, 1, 2, 3, 2, 1, 0]) {
+    const there = [...(await page.locator(".stop").all()).keys()];
+    expect(there.length).toBeGreaterThan(1);
+    for (const i of [...there, ...there.slice(0, -1).reverse()]) {
       const stop = page.locator(".stop").nth(i);
       await stop.locator("img").click();
       await expect(stop).toHaveAttribute("aria-expanded", "true");
@@ -193,5 +203,35 @@ for (const [width, height] of [
         .map((room) => room.offsetHeight + parseFloat(getComputedStyle(room).top) - innerHeight),
     );
     for (const px of hidden) expect(px).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const [width, height] of [
+  [1100, 700],
+  [1280, 720],
+  [1408, 762],
+]) {
+  test(`BUG-007 the whole bug log fits on a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator("#log").evaluate((e) => e.scrollIntoView());
+    const panel = await page.locator("#log").boundingBox();
+    expect(panel.y + panel.height).toBeLessThanOrEqual(height);
+  });
+}
+
+for (const [width, height] of [
+  [1280, 720],
+  [1408, 762],
+  [1440, 900],
+]) {
+  test(`BUG-008 the whole case study fits on a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator("#projects").evaluate((e) => e.scrollIntoView());
+    const card = await page.locator(".feat").boundingBox();
+    expect(card.y + card.height).toBeLessThanOrEqual(height);
   });
 }

@@ -146,29 +146,50 @@
     sans-serif;
 }
 
+/* Registered so that the street can grow and shrink smoothly. */
+@property --art {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --road {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Laptops: a street. Each building stands above its own label, and details open below. */
 @media (min-width: 901px) {
   .trip {
-    /* Buildings shrink on short screens so the open details still fit. */
-    --art: clamp(100px, calc(100svh - 622px), 210px);
-    --road: 44px;
+    /* With no company open, the street fills the screen. */
+    --art: clamp(120px, calc(100svh - 485px), 420px);
+    --road: 56px;
+    --pad: 14px;
+    /* A building is never wider than its column. */
+    --tall: min(var(--art), min(90vw, 1240px) * 0.88 / var(--n));
+    transition:
+      --art 0.4s ease,
+      --road 0.4s ease;
     overflow: hidden;
     background: linear-gradient(#cfe0ff, #fff8ea 340px);
     border-radius: var(--r-l);
     box-shadow: 0 26px 50px #6b4a1c24;
   }
+  /* With one open, it shrinks so the details fit as well. */
+  .trip.open {
+    --art: clamp(96px, calc(100svh - 626px), 210px);
+    --road: 38px;
+    --pad: 0px;
+  }
   .jh {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 18px;
-    padding: 18px 40px 10px;
+    padding: calc(16px + var(--pad)) 40px 4px;
   }
-  .journey h2 {
-    width: 100%;
+  .jh .lead {
+    margin-top: 4px;
+    line-height: 1.35;
   }
-  .jh p {
-    margin: 0;
+  .jh .note {
+    margin-top: 2px;
   }
   .jh .kick {
     margin-bottom: 6px;
@@ -203,7 +224,7 @@
   .journey .stops {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     margin: 0;
     overflow: visible;
     background: linear-gradient(#0000 calc(var(--art) + var(--road)), #fffdf8 0);
@@ -226,10 +247,11 @@
     content: none;
   }
   .stop img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: bottom;
+    align-self: end;
+    justify-self: center;
+    width: auto;
+    max-width: none;
+    height: var(--tall);
     transform-origin: bottom;
     transition: transform 0.25s;
   }
@@ -241,7 +263,7 @@
     justify-items: center;
     align-content: start;
     margin: 0 10px;
-    padding: 14px 8px 12px;
+    padding: calc(14px + var(--pad) / 2) 8px calc(12px + var(--pad));
     border-radius: var(--r-s) var(--r-s) 0 0;
   }
   .stop b {
@@ -303,8 +325,10 @@
     position: absolute;
     z-index: 2;
     top: calc(var(--art) + var(--road) * 0.7);
-    left: calc((var(--at) + 0.5) * 25% + min(var(--art) * 0.66, 12.5% - var(--art) * 0.24));
-    width: calc(var(--art) * 0.42);
+    left: calc((var(--at) + 0.5) * 100% / var(--n));
+    /* Just past the wall, but never past the end of the street. */
+    margin-left: min(var(--tall) * 0.46 + 16px, 50% / var(--n) - 48px);
+    width: min(var(--tall) * 0.42, 84px);
     height: auto;
     pointer-events: none;
     transform: translate(-50%, -95%);

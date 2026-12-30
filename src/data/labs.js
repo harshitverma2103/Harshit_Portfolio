@@ -8,7 +8,7 @@ export const testCode = {
     code: portfolioSpec.trim(),
   },
   Selenium: {
-    file: "PortfolioTest.java",
+    file: "PortfolioTest.java (example)",
     code: `@Test
 public void menuLinksResolve() {
   driver.get(baseUrl);
@@ -119,6 +119,6 @@ const query = (question, areas) => {
 
 export const queries = [
   query("What's in the automation kit?", ["Automation"]),
-  query("What do you use on APIs and data?", ["API", "Data"]),
-  query("How does the work ship?", ["Workflow"]),
+  query("What do you use for APIs and data?", ["API", "Data"]),
+  query("Which tools run your workflow?", ["Workflow"]),
 ];

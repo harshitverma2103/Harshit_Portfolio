@@ -64,7 +64,7 @@ export default function BugReport() {
           </label>
           <label htmlFor="report-expected">
             Expected result
-            <input id="report-expected" name="expected" placeholder="He is" />
+            <input id="report-expected" name="expected" placeholder="Harshit is on our team" />
           </label>
           <div className="row">
             <button type="submit" className="btn">

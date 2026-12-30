@@ -20,13 +20,13 @@ This site has one job: let a recruiter judge my work and contact me. The plan pu
 - Navigation, content order, resume and repository links
 - Contact form, including validation, failure and double submission
 - The automation, API and database labs
-- Layout from 320 to 1440 pixels wide
+- Layout from 320 to 1920 pixels wide
 - Automated accessibility checks
 
 ## Out of scope
 
 - Delivery of email by Web3Forms. It is a third-party service, so its responses are mocked and no test sends a real message.
-- LinkedIn, X and Instagram links. These sites block automated requests, so they are checked by hand (MC-01).
+- LinkedIn and X links. These sites block automated requests, so they are checked by hand (MC-01).
 - Load testing. The site is static and served from a CDN.
 
 ## Approach

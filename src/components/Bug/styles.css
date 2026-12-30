@@ -51,8 +51,8 @@
      On the left, clear of the report button. */
   .bug[data-b="flaky"] {
     right: auto;
-    left: calc(max(0px, (min(118vw, 820px) - 100vw) / 2) + 12px);
-    top: -10%;
+    left: calc(max(0px, (min(128vw, 820px) - 100vw) / 2) + 12px);
+    top: -32px;
   }
   .bug[data-b="regress"] {
     right: 0;

@@ -146,3 +146,51 @@ Real defects found in this site on 30 December 2026. Each has a regression test 
 **Fix:** labs only stick on screens tall enough to show a whole one.
 
 **Regression test:** `BUG-006` in [`layout.spec.js`](../../tests/layout.spec.js)
+
+## BUG-007: bug log runs off the bottom of laptop screens
+
+| | |
+| --- | --- |
+| Severity | Minor |
+| Priority | Medium |
+| Environment | Chrome, 1280 x 720 and 1408 x 762 |
+| Status | Fixed |
+
+**Steps**
+
+1. Open the page at 1280 x 720.
+2. Choose Bug log in the menu.
+
+**Expected:** the whole section is on screen.
+
+**Actual:** it is 60 pixels too tall, so the cards are cut off at the bottom.
+
+**Cause:** the space above and below the cards was the same on every screen height.
+
+**Fix:** on laptops, that space shrinks with the height of the screen.
+
+**Regression test:** `BUG-007` in [`layout.spec.js`](../../tests/layout.spec.js)
+
+## BUG-008: case study is cut off on laptop screens
+
+| | |
+| --- | --- |
+| Severity | Minor |
+| Priority | Medium. It is the main project on the page. |
+| Environment | Chrome, 1408 x 762 |
+| Status | Fixed |
+
+**Steps**
+
+1. Open the page at 1408 x 762.
+2. Choose Projects in the menu.
+
+**Expected:** the whole case study is on screen.
+
+**Actual:** the row that explains what was tested is cut off at the bottom.
+
+**Cause:** the picture kept its full height on every screen.
+
+**Fix:** on laptops, the picture's height follows the height of the screen.
+
+**Regression test:** `BUG-008` in [`layout.spec.js`](../../tests/layout.spec.js)

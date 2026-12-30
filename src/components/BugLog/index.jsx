@@ -11,12 +11,14 @@ export default function BugLog() {
         <p className="kick">Bug log</p>
         <h2>Bug hunter&apos;s log</h2>
         <p className="lead">
-          Five species are loose on this page. Catch them all.{" "}
-          <b>
-            {caught.length === bugs.length
-              ? "All 5 caught. You should work in QA."
-              : `${caught.length} of ${bugs.length} caught.`}
-          </b>
+          {caught.length === bugs.length ? (
+            <b>All five caught. You should work in QA.</b>
+          ) : (
+            <>
+              Five species are loose on this page. Catch them all.{" "}
+              <b>{`${caught.length} of ${bugs.length} caught.`}</b>
+            </>
+          )}
         </p>
         <div className="jars">
           {bugs.map((bug) => {

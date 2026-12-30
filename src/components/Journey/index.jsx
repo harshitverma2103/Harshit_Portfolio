@@ -12,6 +12,7 @@ export default function Journey() {
   const [chosen, setChosen] = useState(null); // the one job whose card is showing, if any
   const [at, setAt] = useState(() => (prefersStill() ? LAST : 0)); // the building Repro stands by
   const [walking, setWalking] = useState(false);
+  const tripRef = useRef(null);
   const streetRef = useRef(null);
   const cardRef = useRef(null);
   const tabRefs = useRef([]);
@@ -37,9 +38,14 @@ export default function Journey() {
     return () => seen.disconnect();
   }, []);
 
-  // Bring a newly opened card fully on screen.
+  // Bring a newly opened card fully on screen, once the street has finished making room for it.
   useEffect(() => {
-    if (chosen !== null) cardRef.current.scrollIntoView({ block: "nearest" });
+    if (chosen === null) return;
+    const card = cardRef.current;
+    Promise.all(tripRef.current.getAnimations().map((a) => a.finished)).then(
+      () => card.isConnected && card.scrollIntoView({ block: "nearest" }),
+      () => {}, // closed again before it finished
+    );
   }, [chosen]);
 
   // Choosing a company shows its card. Choosing it again puts the card away.
@@ -50,17 +56,21 @@ export default function Journey() {
 
   const close = (i) => {
     setChosen(null);
-    tabRefs.current[i].focus();
+    tabRefs.current[i].focus({ preventScroll: true });
   };
 
   return (
     <section className="band journey" id="journey" data-section="journey">
       <div className="in">
-        <div className="trip">
+        <div
+          className={`trip${chosen === null ? "" : " open"}`}
+          ref={tripRef}
+          style={{ "--n": jobs.length }}
+        >
           <div className="jh">
             <p className="kick">Experience</p>
             <h2>How I got here</h2>
-            <p className="lead">From QA intern to QA engineer, June 2024 to today.</p>
+            <p className="lead">Three companies, July 2024 to today.</p>
             <p className="note">Choose a company to see what I did there.</p>
           </div>
 

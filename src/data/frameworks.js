@@ -21,7 +21,7 @@ export const featured = {
     ],
     [
       "What I tested by hand",
-      "AI-generated messages, through exploratory testing. The right answer isn't always the same one twice.",
+      "How the AI-driven messages, scheduling and follow-ups behave, through exploratory testing.",
     ],
     [
       "How I worked",
