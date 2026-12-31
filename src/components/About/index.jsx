@@ -8,26 +8,26 @@ export default function About() {
       <div className="in">
         <h2 className="kick">About me</h2>
         <p className="say">
-          I&apos;m a QA engineer. For <mark>2.5+ years</mark> I&apos;ve been finding the{" "}
-          <img src={bugArt} alt="bugs" width="700" height="600" /> your users never should,{" "}
-          <mark className="w">by hand</mark> and <mark className="w">by automation</mark>, across
-          the UI, the API and the database.
+          I&apos;m a QA engineer. For <mark>2.5+ years</mark> I&apos;ve been
+          finding the <img src={bugArt} alt="bugs" width="700" height="600" />{" "}
+          your users never should, <mark className="w">by hand</mark> and{" "}
+          <mark className="w">by automation</mark>, across the UI, the API and
+          the database.
         </p>
         <div className="facts">
           <div>
             <h3>Why testing</h3>
             <p>
-              A bug rarely stays in one place. I like following it from the button someone clicked
-              down to the record that was never saved. Lately that includes AI-driven features,
-              where the right answer isn&apos;t always the same one twice.
+              I enjoy testing because I like finding out why something isn&apos;t
+              working as expected. It could be a button, an API response or data
+              that isn&apos;t saved correctly. I keep checking until I understand
+              what went wrong and where.
             </p>
           </div>
           <div>
             <h3>Where it started</h3>
             <p>
-              A B.Sc. in Mathematics from Dr. Bhimrao Ambedkar University, Agra (2020 to 2023), with
-              Core Java training at Trisect Institute along the way. Maths taught me to distrust any
-              claim without a proof, which is most of the job.
+              I completed a B.Sc. in Mathematics at Dr. Bhimrao Ambedkar University, Agra (2020–2023), and trained in Core Java at Trisect Institute. That was my first step towards programming and a career in software testing.
             </p>
           </div>
           <img
