@@ -351,51 +351,189 @@
   font: 400 clamp(28px, 3vw, 42px) / 1.05 var(--disp);
   margin: clamp(48px, 5vw, 72px) 0 0;
 }
+/* Results read like a passing test run: one suite per job, one line per result. */
+.test-run {
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-m);
+  box-shadow: 0 20px 40px #6b4a1c40;
+}
+.test-run-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  padding: 15px 30px;
+  background: #2c293a;
+  font: 400 14px/1.4 var(--mono);
+}
+.test-run-bar i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff7a5c;
+}
+.test-run-bar i:nth-child(2) {
+  background: var(--yellow);
+}
+.test-run-bar i:nth-child(3) {
+  margin-right: 8px;
+  background: #3ccf8e;
+}
+.role-results {
+  padding: 18px 30px 10px;
+}
+.role-results + .role-results {
+  border-top: 2px solid #4b4467;
+}
+.from {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+.from img {
+  flex: none;
+  width: 92px;
+  height: auto;
+}
+.from h4 {
+  margin: 0 0 4px;
+  font: 400 clamp(23px, 2.1vw, 28px) / 1.1 var(--disp);
+  color: var(--yellow);
+}
+.from p {
+  font-size: 16px;
+}
+.from .when {
+  margin-left: 10px;
+  color: #cfc8e6;
+  white-space: nowrap;
+}
 .results {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 40px;
-  margin: 18px 0 0;
+  margin: 0;
 }
 .results > div {
   display: grid;
-  grid-template-columns: 8.4rem minmax(0, 1fr);
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   gap: 16px;
-  align-items: start;
-  padding: 18px 0;
-  border-top: 2px solid #dcc9a6;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid #4b4467;
+}
+/* The green tick of a passing check. */
+.results > div::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pass)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.8 10.4 2.9 2.9 5.6-6'/%3E%3C/svg%3E");
 }
 .results dt {
-  font: 400 clamp(46px, 4.4vw, 60px) / 1 var(--disp);
-  color: var(--cobalt);
+  order: 1;
+  font: 400 clamp(32px, 3.6vw, 46px) / 1 var(--disp);
+  color: var(--yellow);
 }
 .results dd {
   margin: 0;
-  line-height: 1.35;
+  font-size: 19px;
   font-weight: 700;
-}
-.results dd span,
-.results small {
-  display: block;
-  font-size: 15.5px;
-  margin-top: 5px;
+  line-height: 1.3;
 }
 .results dd span {
+  display: block;
+  margin-top: 3px;
+  font-size: 15.5px;
   font-weight: 400;
+  line-height: 1.4;
+  color: #cfc8e6;
 }
-.results small {
-  color: var(--soft);
-}
-@media (max-width: 1080px) {
-  .results {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Laptops and up: everything grows with the screen's height, as large as one screen allows. */
+@media (min-width: 901px) {
+  .test-run {
+    /* The menu bar, heading and gaps take 128px. The panel is 88 units tall. */
+    --u: clamp(6px, (100svh - 128px) / 88, 8px);
+    margin-top: calc(var(--u) * 2.2);
   }
-}
-@media (max-width: 700px) {
-  .results {
-    grid-template-columns: minmax(0, 1fr);
+  .test-run-bar {
+    padding-block: calc(var(--u) * 1.4);
+    font-size: calc(var(--u) * 2.1);
+  }
+  .role-results {
+    padding: calc(var(--u) * 1.6) 34px calc(var(--u) * 0.8);
+  }
+  .from {
+    margin-bottom: calc(var(--u) * 1.2);
+  }
+  .from img {
+    width: calc(var(--u) * 11);
+  }
+  .from h4 {
+    margin-bottom: calc(var(--u) * 0.6);
+    font-size: calc(var(--u) * 4.4);
+  }
+  .from p {
+    font-size: calc(var(--u) * 2.6);
+    line-height: 1.3;
   }
   .results > div {
-    grid-template-columns: 6.6rem minmax(0, 1fr);
+    grid-template-columns: calc(var(--u) * 4.4) minmax(0, 1fr) auto;
+    gap: 20px;
+    padding-block: calc(var(--u) * 1.1);
+  }
+  .results > div::before {
+    width: calc(var(--u) * 4.4);
+    height: calc(var(--u) * 4.4);
+  }
+  .results dt {
+    font-size: calc(var(--u) * 6.8);
+  }
+  .results dd {
+    font-size: calc(var(--u) * 3);
+    line-height: 1.25;
+  }
+  .results dd span {
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+}
+/* Phones: the words get as much of the width as possible. */
+@media (max-width: 559px) {
+  .test-run-bar,
+  .role-results {
+    padding-inline: 16px;
+  }
+  .from {
+    gap: 6px;
+  }
+  .from img {
+    width: 72px;
+    margin-left: -12px;
+  }
+  .from .when {
+    display: block;
+    margin-left: 0;
+  }
+  .results > div {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-block: 11px;
+  }
+  .results > div::before {
+    width: 22px;
+    height: 22px;
+  }
+  .results dt {
+    font-size: 32px;
+  }
+  .results dd {
+    font-size: 17.5px;
+  }
+  .results dd span {
+    line-height: 1.35;
   }
 }

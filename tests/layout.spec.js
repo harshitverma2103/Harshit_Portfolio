@@ -235,3 +235,20 @@ for (const [width, height] of [
     expect(card.y + card.height).toBeLessThanOrEqual(height);
   });
 }
+
+for (const [width, height] of [
+  [1280, 720],
+  [1366, 768],
+  [1408, 762],
+  [1440, 900],
+]) {
+  test(`TC-35 all the results fit on a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const title = await page.locator(".results-title").boundingBox();
+    const panel = await page.locator(".test-run").boundingBox();
+    const bar = await page.locator(".nav > div").boundingBox();
+    expect(panel.y + panel.height - title.y).toBeLessThanOrEqual(height - bar.y - bar.height);
+  });
+}

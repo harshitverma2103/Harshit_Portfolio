@@ -8,6 +8,12 @@ import "./styles.css";
 
 const LAST = jobs.length - 1;
 
+// Every result sits under the job it came from, newest job first.
+const resultsByJob = jobs
+  .map((job) => ({ ...job, results: results.filter((r) => r.where === job.company) }))
+  .filter((job) => job.results.length > 0)
+  .reverse();
+
 export default function Journey() {
   const [chosen, setChosen] = useState(null); // the one job whose card is showing, if any
   const [at, setAt] = useState(() => (prefersStill() ? LAST : 0)); // the building Repro stands by
@@ -134,19 +140,39 @@ export default function Journey() {
           </div>
         </div>
 
-        <h3 className="results-title">Results from the field</h3>
-        <dl className="results">
-          {results.map(({ figure, what, how, where }) => (
-            <div key={what}>
-              <dt>{figure}</dt>
-              <dd>
-                {what}
-                <span>{how}</span>
-                <small>{where}</small>
-              </dd>
+        <h3 className="results-title">Results from each role</h3>
+        <div className="test-run">
+          <p className="test-run-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            career-results.spec.js
+          </p>
+          {resultsByJob.map((job) => (
+            <div className="role-results" key={job.company}>
+              <div className="from">
+                <img src={job.art} alt="" width="800" height="640" loading="lazy" />
+                <div>
+                  <h4>{job.company}</h4>
+                  <p>
+                    <b>{job.role}</b> <span className="when">{job.dates}</span>
+                  </p>
+                </div>
+              </div>
+              <dl className="results">
+                {job.results.map(({ figure, what, how }) => (
+                  <div key={what}>
+                    <dt>{figure}</dt>
+                    <dd>
+                      {what}
+                      <span>{how}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
-        </dl>
+        </div>
         <Bug id="regress" />
       </div>
     </section>

@@ -43,7 +43,7 @@ for (const [width, layout] of [
         expect(text.x + text.width, part).toBeLessThan(robot.x + robot.width / 2);
       }
     }
-    // The loose bug can be caught without getting in the way of the resume link.
+    // The loose bug can be caught without getting in the way of the About Me button.
     const bug = await box(".hero .bug");
     expect(bug.x).toBeGreaterThanOrEqual(0);
     expect(bug.x + bug.width).toBeLessThanOrEqual(width);
@@ -51,6 +51,21 @@ for (const [width, layout] of [
     expect(apart).toBe(true);
   });
 }
+
+test("TC-32 the hero button leads to About me", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#home").getByRole("link", { name: "About Me" }).click();
+  await expect(page.locator("#about h2")).toBeInViewport();
+});
+
+test("TC-33 the resume button sinks when pointed at", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no pointer to hover with");
+  await page.goto("/");
+  const button = page.locator(".nav-resume");
+  const rest = (await button.boundingBox()).y;
+  await button.hover();
+  await expect.poll(async () => (await button.boundingBox()).y).toBeGreaterThan(rest);
+});
 
 test("TC-20 every menu link can be reached on a phone held sideways", async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });

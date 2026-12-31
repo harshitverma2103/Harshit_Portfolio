@@ -54,8 +54,8 @@ export default function Hero() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <a className="btn" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
-          View My Resume
+        <a className="btn" href="#about">
+          About Me
         </a>
       </div>
       <div className={`stage${live ? " on" : ""}`} ref={stageRef} onClick={poke}>

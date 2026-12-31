@@ -50,6 +50,32 @@
   padding: 6px 20px 8px;
   font-size: 15px;
 }
+/* Buttons in the bar sink when pointed at, then further when pressed. */
+.nav .btn {
+  position: relative;
+}
+.nav .btn:hover {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 #ffffff70,
+    inset 0 -3px 0 var(--edge, #d9540c),
+    0 5px 10px #b8440030;
+}
+.nav .btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 #ffffff50,
+    inset 0 -1px 0 var(--edge, #d9540c);
+}
+.nav .menu-btn {
+  --edge: #d99a00;
+}
+/* Covers the gap left above a sunken button, so it does not flicker at its top edge. */
+.nav .btn::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 0;
+}
 .menu-resume {
   display: none;
 }

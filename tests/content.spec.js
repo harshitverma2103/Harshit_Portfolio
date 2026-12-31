@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { navLinks, profile } from "../src/data/profile.js";
+import { results } from "../src/data/results.js";
 
 test.beforeEach(({ page }) => page.goto("/"));
 
@@ -55,6 +56,15 @@ test("TC-24 a card closes from its company, its close button and the keyboard", 
   await page.locator(".job").getByRole("button", { name: "Close" }).press("Enter");
   await expect(page.locator(".job")).toHaveCount(0);
   await expect(mim).toBeFocused();
+});
+
+test("TC-34 every result is shown under its company, role and dates", async ({ page }) => {
+  await expect(page.locator(".results > div")).toHaveCount(results.length);
+  for (const { what, where } of results) {
+    const group = page.locator(".role-results").filter({ hasText: what });
+    await expect(group.getByRole("heading")).toHaveText(where);
+    await expect(group.locator(".from")).toContainText(/QA Engineer.*20\d\d to/);
+  }
 });
 
 test("TC-30 a shared link has a title, a description and a picture", async ({ page, request }) => {
